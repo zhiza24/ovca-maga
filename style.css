@@ -1964,3 +1964,11 @@ body, body * { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "S
 .icon-btn[hidden] { visibility: hidden !important; pointer-events: none !important; }
 .kz-slots { grid-template-columns: repeat(3, minmax(0, 80px)) !important; gap: 6px 18px !important; }
 .end-sheep { width: min(44vw, 200px) !important; }
+
+/* 29.12: имя в одну строку, кнопки видны без прокрутки, менее круглые */
+#finalCharName { white-space: nowrap !important; overflow: hidden; max-width: 100%; }
+#screenFinal .hero-photo-card--good { max-height: calc(100svh - 270px) !important; }
+#screenFinal .hero-photo-card--good .hero-photo-frame, #screenFinal .hero-photo-card--good .hero-photo-frame img { height: calc(100svh - 270px) !important; }
+.final-btn-row { margin: 10px 0 6px !important; }
+.final-btn-save, .final-btn-passport { border-radius: 14px !important; min-height: 54px !important; }
+.final-btn-save .btn-gold__shine { border-radius: 14px !important; }

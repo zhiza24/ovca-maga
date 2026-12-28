@@ -712,7 +712,18 @@
     var pair = state.pair;
     if (!state.bonus) state.bonus = pickRandom(b.bonusQuirks);
     if ($("finalEyebrow")) $("finalEyebrow").textContent = b.finalEyebrow;
-    if ($("finalCharName")) $("finalCharName").textContent = pair.goodName;
+    if ($("finalCharName")) {
+      var nm = String(pair.goodName || "").split(/\s+/);
+      var sn = nm[0] === "Королева" && nm[1] === "Альп" ? "Королева Снежана" : nm.slice(0, 2).join(" ");
+      var el = $("finalCharName");
+      el.textContent = sn;
+      el.style.fontSize = "";
+      setTimeout(function () {
+        var fs = parseFloat(getComputedStyle(el).fontSize) || 30;
+        var guard = 0;
+        while (el.scrollWidth > el.clientWidth + 1 && fs > 16 && guard++ < 30) { fs -= 1; el.style.setProperty("font-size", fs + "px", "important"); }
+      }, 30);
+    }
     if ($("finalMottoBig")) $("finalMottoBig").textContent = pair.goodMotto || "";
     state.fateLocked = true;
     saveFate();
