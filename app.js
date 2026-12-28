@@ -691,6 +691,7 @@
     if ($("finalCharMotto")) $("finalCharMotto").textContent = pair.goodMotto || "";
     if ($("finalWitchComment")) $("finalWitchComment").textContent = pair.goodComment || pickRandom(b.finalComments);
     if ($("passportSign")) $("passportSign").textContent = DATA.meta.signature;
+    renderFatePassport(pair);
     if ($("finalPortraitWrap")) fillPortrait($("finalPortraitWrap"), pair, "good");
     var saveBtnText = $("btnSaveFinal") && $("btnSaveFinal").querySelector(".btn-gold__text");
     if (saveBtnText) saveBtnText.textContent = state.branchId === "sheep" ? "Сохранить фото любимой" : "Сохранить фото любимого";
@@ -896,6 +897,24 @@
       wrap.className = "passport-row";
       wrap.innerHTML = "<dt>" + escapeHtml(row.label) + "</dt><dd>" + escapeHtml(row.value) + "</dd>";
       box.appendChild(wrap);
+    });
+  }
+
+  function renderFatePassport(pair) {
+    var P = DATA.passport, box = $("fpRows");
+    if (!P || !box) return;
+    $("fpTitle").textContent = P.title;
+    $("fpSub").textContent = P.subtitle;
+    $("fpStampTitle").textContent = P.stampTitle;
+    $("fpStampSub").textContent = P.stampSub;
+    $("fpStampNote").textContent = P.stampNote;
+    $("fpWitch").textContent = P.afterLine;
+    box.innerHTML = "";
+    (pair.passport || []).concat(P.common).forEach(function (r) {
+      var w = document.createElement("div");
+      w.className = "passport-row";
+      w.innerHTML = "<dt>" + escapeHtml(r[0]) + "</dt><dd>" + escapeHtml(r[1]) + "</dd>";
+      box.appendChild(w);
     });
   }
 
@@ -1278,6 +1297,7 @@
     });
 
     $("btnSaveFinal").addEventListener("click", function () {
+      if (DATA.passport && $("fpWitch")) $("fpWitch").textContent = DATA.passport.saveLine;
       sfxTap();
       renderFinalPhoto();
     });
