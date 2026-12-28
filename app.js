@@ -582,7 +582,8 @@
     $("finalWitchComment").textContent = pair.goodComment || pickRandom(b.finalComments);
     $("passportSign").textContent = DATA.meta.signature;
     fillPortrait($("finalPortraitWrap"), pair, "good");
-    renderPassport();
+    var saveBtnText = $("btnSaveFinal") && $("btnSaveFinal").querySelector(".btn-gold__text");
+    if (saveBtnText) saveBtnText.textContent = state.branchId === "sheep" ? "Сохранить фото любимой" : "Сохранить фото любимого";
     showScreen("screenFinal");
   }
 
@@ -601,6 +602,7 @@
 
   function renderPassport() {
     var box = $("passportRows");
+    if (!box) return;
     box.innerHTML = "";
     passportItems().forEach(function (row) {
       var wrap = document.createElement("div");
@@ -721,143 +723,49 @@
   function openSaveModal(blob, filename, title) {
     if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
     lastBlobUrl = URL.createObjectURL(blob);
-    lastFile = new File([blob], filename, { type: "image/png" });
     $("savePreviewImg").src = lastBlobUrl;
     $("saveDownloadLink").href = lastBlobUrl;
     $("saveDownloadLink").setAttribute("download", filename);
-    $("saveModalTitle").textContent = title || "Готово к сохранению";
-    var shareBtn = $("btnShareNative");
-    var canShare = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [lastFile] }));
-    shareBtn.hidden = !canShare;
+    $("saveModalTitle").textContent = title || "Сохранить фото";
     $("saveModal").hidden = false;
+  }
+
+  async function saveCleanPhoto(imgPath, filename, title) {
+    try {
+      var res = await fetch(assetUrl(imgPath));
+      if (res.ok) {
+        var blob = await res.blob();
+        openSaveModal(blob, filename, title);
+        return;
+      }
+    } catch (e) {}
+    var img = await loadImage(imgPath);
+    if (!img) return;
+    var canvas = document.createElement("canvas");
+    canvas.width = img.naturalWidth || 1080;
+    canvas.height = img.naturalHeight || 1920;
+    var ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    var cBlob = await new Promise(function (resolve) {
+      canvas.toBlob(resolve, "image/jpeg", 0.94);
+    });
+    if (cBlob) openSaveModal(cBlob, filename, title);
   }
 
   async function renderBadCard() {
     var pair = state.pair;
-    var canvas = document.createElement("canvas");
-    canvas.width = 1080;
-    canvas.height = 1920;
-    var ctx = canvas.getContext("2d");
-    paintBackground(ctx, 1080, 1920);
-
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#f6cf6a";
-    ctx.font = "700 36px Montserrat, sans-serif";
-    ctx.fillText("БРАЧНОЕ АГЕНТСТВО 2027", 540, 120);
-
-    ctx.fillStyle = "#fff6df";
-    ctx.font = "700 78px 'Cormorant Garamond', serif";
-    ctx.fillText("ВЕРСИЯ СУДЬБЫ", 540, 215);
-
-    var img = await loadImage(pair.badImg);
-    var px = 90, py = 270, pw = 900, ph = 900;
-    ctx.save();
-    roundRect(ctx, px, py, pw, ph, 32);
-    ctx.clip();
-    if (img) drawCover(ctx, img, px, py, pw, ph);
-    else drawPlaceholder(ctx, pair, "bad", px, py, pw, ph);
-    ctx.restore();
-    drawGoldFrame(ctx, px, py, pw, ph, 32);
-
-    ctx.fillStyle = "#ffe9b0";
-    ctx.font = "700 62px 'Cormorant Garamond', serif";
-    ctx.fillText(pair.badName, 540, 1265);
-
-    ctx.fillStyle = "#d8c9b0";
-    ctx.font = "600 34px Montserrat, sans-serif";
-    ctx.fillText(pair.badTitle, 540, 1325);
-
-    ctx.fillStyle = "#fff4dc";
-    ctx.font = "500 34px Montserrat, sans-serif";
-    var lines = wrapText(ctx, pair.badComment, 900);
-    lines.slice(0, 5).forEach(function (ln, i) {
-      ctx.fillText(ln, 540, 1410 + i * 48);
-    });
-
-    ctx.fillStyle = "#f6cf6a";
-    ctx.font = "italic 600 36px 'Cormorant Garamond', serif";
-    ctx.fillText(DATA.meta.signature, 540, 1835);
-
-    var blob = await canvasToBlob(canvas);
-    if (blob) openSaveModal(blob, "versiya-sudby-2027.png", "Фото версии судьбы");
+    if (!pair) return;
+    var name = state.branchId === "sheep" ? "lubimaya-do-2027.jpg" : "lubimyy-do-2027.jpg";
+    var title = state.branchId === "sheep" ? "Фото любимой" : "Фото любимого";
+    await saveCleanPhoto(pair.badImg, name, title);
   }
 
   async function renderFinalPhoto() {
-    var b = branch();
     var pair = state.pair;
-    var canvas = document.createElement("canvas");
-    canvas.width = 1080;
-    canvas.height = 1920;
-    var ctx = canvas.getContext("2d");
-    paintBackground(ctx, 1080, 1920);
-
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#f6cf6a";
-    ctx.font = "700 34px Montserrat, sans-serif";
-    ctx.fillText("КОЛЛЕКЦИЯ 2027", 540, 100);
-
-    ctx.fillStyle = "#fff6df";
-    ctx.font = "700 78px 'Cormorant Garamond', serif";
-    ctx.fillText(b.wallpaperTitle, 540, 188);
-
-    var img = await loadImage(pair.goodImg);
-    var px = 120, py = 232, pw = 840, ph = 840;
-    ctx.save();
-    roundRect(ctx, px, py, pw, ph, 32);
-    ctx.clip();
-    if (img) drawCover(ctx, img, px, py, pw, ph);
-    else drawPlaceholder(ctx, pair, "good", px, py, pw, ph);
-    ctx.restore();
-    drawGoldFrame(ctx, px, py, pw, ph, 32);
-
-    /* Паспорт */
-    var bx = 80, by = 1110, bw = 920, bh = 630;
-    ctx.fillStyle = "rgba(20, 10, 34, 0.82)";
-    roundRect(ctx, bx, by, bw, bh, 28);
-    ctx.fill();
-    ctx.strokeStyle = "rgba(246, 207, 106, 0.72)";
-    ctx.lineWidth = 3;
-    roundRect(ctx, bx, by, bw, bh, 28);
-    ctx.stroke();
-
-    ctx.fillStyle = "#f6cf6a";
-    ctx.font = "700 40px 'Cormorant Garamond', serif";
-    ctx.fillText("ПАСПОРТ ЭКЗЕМПЛЯРА 2027", 540, by + 56);
-
-    var rows = passportItems();
-    ctx.textAlign = "left";
-    var y = by + 114;
-    rows.forEach(function (row) {
-      ctx.fillStyle = "#f6cf6a";
-      ctx.font = "700 27px Montserrat, sans-serif";
-      ctx.fillText(row.label, bx + 38, y);
-      ctx.fillStyle = "#fff6e6";
-      ctx.font = "500 27px Montserrat, sans-serif";
-      var lines = wrapText(ctx, row.value, 580);
-      lines.slice(0, 2).forEach(function (ln, i) {
-        ctx.fillText(ln, bx + 280, y + i * 33);
-      });
-      y += Math.max(46, lines.slice(0, 2).length * 33 + 15);
-    });
-
-    ctx.textAlign = "center";
-    ctx.save();
-    ctx.translate(870, 1055);
-    ctx.rotate(-0.12);
-    ctx.strokeStyle = "rgba(220, 70, 70, 0.95)";
-    ctx.lineWidth = 4;
-    ctx.strokeRect(-150, -34, 300, 68);
-    ctx.fillStyle = "#ffd6d6";
-    ctx.font = "800 22px Montserrat, sans-serif";
-    ctx.fillText(DATA.meta.stamp, 0, 8);
-    ctx.restore();
-
-    ctx.fillStyle = "#f6cf6a";
-    ctx.font = "italic 600 36px 'Cormorant Garamond', serif";
-    ctx.fillText(DATA.meta.signature, 540, 1845);
-
-    var blob = await canvasToBlob(canvas);
-    if (blob) openSaveModal(blob, "ideal-2027.png", "Сохранить фото");
+    if (!pair) return;
+    var name = state.branchId === "sheep" ? "lubimaya-2027.jpg" : "lubimyy-2027.jpg";
+    var title = state.branchId === "sheep" ? "Фото любимой" : "Фото любимого";
+    await saveCleanPhoto(pair.goodImg, name, title);
   }
 
   /* ---------- Звезды на фоне ---------- */
@@ -970,11 +878,6 @@
       el.addEventListener("click", function () {
         closeModal(el.getAttribute("data-close-modal"));
       });
-    });
-
-    $("btnShareNative").addEventListener("click", function () {
-      if (!lastFile || !navigator.share) return;
-      navigator.share({ files: [lastFile], title: "Брачное агентство 2027" }).catch(function () {});
     });
   }
 
