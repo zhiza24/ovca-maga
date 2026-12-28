@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Брачное агентство 2027 — Овца-колдунья</title>
+  <meta name="description" content="Магическое брачное агентство Овцы-колдуньи. Коллекция 2027: Козел мечты и Овца мечты." />
+  <meta name="theme-color" content="#0e0817" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Агентство 2027" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="img/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    window.__CACHE_V = Date.now();
+    document.write('<link rel="stylesheet" href="style.css?v=' + window.__CACHE_V + '" />');
+  </script>
+  <noscript>
+    <link rel="stylesheet" href="style.css" />
+  </noscript>
+</head>
+<body>
+  <canvas id="starsCanvas" aria-hidden="true"></canvas>
+
+  <div class="stage" id="appStage">
+    <!-- Верхняя панель управления -->
+    <header class="topbar">
+      <button class="icon-btn" id="btnHome" type="button" title="В начало" aria-label="В начало" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="topbar-spacer"></div>
+      <button class="icon-btn" id="btnSound" type="button" title="Звук" aria-label="Переключить звук">
+        <span id="soundIconOn">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </span>
+        <span id="soundIconOff" hidden>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </span>
+      </button>
+      <button class="icon-btn" id="btnExit" type="button" title="Выйти" aria-label="Закрыть игру">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </header>
+
+    <!-- ЭКРАН 1: Вход -->
+    <section class="screen screen--active" id="screenIntro" aria-label="Вход в агентство">
+      <div class="intro-glow" aria-hidden="true"></div>
+      <div class="intro-header">
+        <div class="eyebrow" id="introEyebrow">КОЛЛЕКЦИЯ ОВЦЫ-КОЛДУНЬИ</div>
+        <h1 class="main-title" id="introTitle">Брачное агентство 2027</h1>
+      </div>
+
+      <div class="intro-witch-wrap">
+        <img id="introWitchImg" class="intro-witch" alt="Овца-колдунья" />
+      </div>
+
+      <div class="intro-actions">
+        <div class="request-label" id="introSubtitle">Ваш запрос</div>
+        <div class="choice-row">
+          <button class="btn-gold btn-gold--xl" id="btnChooseGoat" type="button">
+            <span class="btn-gold__shine" aria-hidden="true"></span>
+            <span class="btn-gold__text">Козел мечты</span>
+          </button>
+          <button class="btn-gold btn-gold--xl" id="btnChooseSheep" type="button">
+            <span class="btn-gold__shine" aria-hidden="true"></span>
+            <span class="btn-gold__text">Овца мечты</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 2: Видеоролик Овцы-колдуньи -->
+    <section class="screen" id="screenVideo" aria-label="Приветствие Овцы-колдуньи">
+      <div class="video-frame">
+        <video id="introVideo" playsinline webkit-playsinline preload="metadata"></video>
+        <div class="video-vignette" aria-hidden="true"></div>
+        <div class="video-overlay">
+          <div class="witch-bubble" id="videoCaption"></div>
+          <button class="btn-gold btn-gold--wide" id="btnSkipVideo" type="button">
+            <span class="btn-gold__shine" aria-hidden="true"></span>
+            <span class="btn-gold__text">Вытянуть карту &#8250;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 3: 6 карт Таро (сетка 3x2) -->
+    <section class="screen" id="screenTarot" aria-label="Выбор карты судьбы">
+      <div class="screen-head">
+        <div class="eyebrow" id="tarotEyebrow">РАСКЛАД СУДЬБЫ</div>
+        <h2 class="screen-title" id="tarotTitle">Вытяни свою карту</h2>
+        <p class="screen-sub" id="tarotSub"></p>
+      </div>
+
+      <div class="tarot-grid" id="tarotGrid" role="list"></div>
+
+      <div class="tarot-footer">
+        <div class="witch-mini-note" id="tarotHint"></div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 4: Предварительный результат "До" -->
+    <section class="screen" id="screenBadResult" aria-label="Кого выдала судьба">
+      <div class="screen-head screen-head--compact">
+        <div class="stamp-pill" id="badStamp">ВЕРСИЯ СУДЬБЫ • ДО МАГИИ</div>
+        <h2 class="screen-title" id="badCharName"></h2>
+      </div>
+
+      <div class="portrait-card portrait-card--bad" id="badCardBox">
+        <div class="portrait-frame" id="badPortraitWrap"></div>
+        <div class="portrait-tagline" id="badCharTitle"></div>
+      </div>
+
+      <div class="witch-speech" id="badWitchComment"></div>
+
+      <div class="action-stack">
+        <button class="btn-gold btn-gold--wide" id="btnStartTraits" type="button">
+          <span class="btn-gold__shine" aria-hidden="true"></span>
+          <span class="btn-gold__text">Нафиячить идеал!</span>
+        </button>
+        <button class="btn-ghost btn-ghost--wide" id="btnSaveBad" type="button">
+          Сохранить фото
+        </button>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 5: Ручной выбор характеристик (4 шага) -->
+    <section class="screen" id="screenTraits" aria-label="Настройка идеала">
+      <div class="screen-head screen-head--compact">
+        <div class="step-dots" id="traitDots" aria-hidden="true"></div>
+        <div class="eyebrow" id="traitStepLabel">ШАГ 1 ИЗ 4</div>
+        <h2 class="screen-title" id="traitQuestion"></h2>
+      </div>
+
+      <div class="witch-speech witch-speech--compact" id="traitWitchReply"></div>
+
+      <div class="traits-list" id="traitsList"></div>
+    </section>
+
+    <!-- ЭКРАН 6: Магический шар -->
+    <section class="screen" id="screenOrb" aria-label="Магический шар">
+      <div class="screen-head screen-head--compact">
+        <div class="eyebrow">РИТУАЛ ПРЕОБРАЖЕНИЯ</div>
+        <h2 class="screen-title" id="orbTitle">Потри магический шар пальцем!</h2>
+        <p class="screen-sub" id="orbSub">Заряди магию до 100%, чтобы Овца завершила преображение</p>
+      </div>
+
+      <div class="orb-stage">
+        <div class="orb-wrap" id="orbWrap" role="button" tabindex="0" aria-label="Потереть магический шар">
+          <svg class="orb-ring" viewBox="0 0 240 240" aria-hidden="true">
+            <circle class="orb-ring__bg" cx="120" cy="120" r="108" />
+            <circle class="orb-ring__fg" id="orbRingFg" cx="120" cy="120" r="108" />
+          </svg>
+          <div class="orb-ball" id="orbBall">
+            <div class="orb-core"></div>
+            <div class="orb-swirl"></div>
+            <div class="orb-glare"></div>
+            <div class="orb-percent" id="orbPercent">0%</div>
+          </div>
+          <div class="orb-sparkles" id="orbSparkles" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="orb-footer">
+        <div class="witch-mini-note" id="orbWitchLine"></div>
+        <button class="btn-ghost btn-ghost--sm" id="btnOrbBoost" type="button">Добавить искру &#10024;</button>
+      </div>
+      <div class="orb-flash" id="orbFlash" aria-hidden="true"></div>
+    </section>
+
+    <!-- ЭКРАН 7: Финальный идеал "После" + Паспорт 2027 -->
+    <section class="screen" id="screenFinal" aria-label="Твой идеал 2027">
+      <div class="final-scroll">
+        <div class="screen-head screen-head--compact">
+          <div class="eyebrow" id="finalEyebrow">КОЛЛЕКЦИЯ 2027 • ЭКЗЕМПЛЯР МЕЧТЫ</div>
+          <h2 class="screen-title" id="finalCharName"></h2>
+        </div>
+
+        <div class="portrait-card portrait-card--good">
+          <div class="portrait-frame" id="finalPortraitWrap"></div>
+          <div class="seal-badge">ЗАКАЗ ИСПОЛНЕН • 2027</div>
+        </div>
+
+        <div class="witch-speech" id="finalWitchComment"></div>
+
+        <div class="passport-box" id="passportBox">
+          <div class="passport-title">ПАСПОРТ ЭКЗЕМПЛЯРА 2027</div>
+          <dl class="passport-rows" id="passportRows"></dl>
+          <div class="passport-sign" id="passportSign">Брачное агентство Овцы-колдуньи</div>
+        </div>
+
+        <div class="action-stack action-stack--final">
+          <button class="btn-gold btn-gold--wide" id="btnDownloadWallpaper" type="button">
+            <span class="btn-gold__shine" aria-hidden="true"></span>
+            <span class="btn-gold__text">Заставка на телефон (9:16)</span>
+          </button>
+          <button class="btn-gold-outline btn-gold--wide" id="btnDownloadCard" type="button">
+            Карточка для друзей (4:5)
+          </button>
+          <button class="btn-ghost btn-ghost--wide" id="btnPlayAgain" type="button">
+            Собрать еще раз
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Модальное окно сохранения картинки (с подсказкой для iPhone) -->
+  <div class="modal" id="saveModal" hidden role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
+    <div class="modal-backdrop" data-close-modal="saveModal"></div>
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close-modal="saveModal" aria-label="Закрыть">&#10005;</button>
+      <h3 class="modal-title" id="saveModalTitle">Готово к сохранению</h3>
+      <p class="modal-tip" id="saveModalTip">На iPhone зажми картинку пальцем и выбери «Сохранить в Фото» — или нажми кнопку ниже.</p>
+      <div class="modal-preview-wrap">
+        <img id="savePreviewImg" class="modal-preview" alt="Готовая карточка" />
+      </div>
+      <div class="modal-actions">
+        <a class="btn-gold btn-gold--wide" id="saveDownloadLink" download="ovca-maga-2027.png">
+          <span class="btn-gold__shine" aria-hidden="true"></span>
+          <span class="btn-gold__text">Скачать файл</span>
+        </a>
+        <button class="btn-ghost btn-ghost--wide" id="btnShareNative" type="button" hidden>
+          Поделиться
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно выхода -->
+  <div class="modal" id="exitModal" hidden role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal-backdrop" data-close-modal="exitModal"></div>
+    <div class="modal-card modal-card--sm">
+      <button class="modal-close" type="button" data-close-modal="exitModal" aria-label="Закрыть">&#10005;</button>
+      <h3 class="modal-title" id="exitModalTitle">Уже уходишь?</h3>
+      <p class="modal-tip">Овца-колдунья всегда ждет на том же месте. Можно вернуться в начало или просто закрыть вкладку.</p>
+      <div class="modal-actions">
+        <button class="btn-gold btn-gold--wide" id="btnExitToStart" type="button">
+          <span class="btn-gold__shine" aria-hidden="true"></span>
+          <span class="btn-gold__text">На главный экран</span>
+        </button>
+        <button class="btn-ghost btn-ghost--wide" type="button" data-close-modal="exitModal">
+          Остаться в игре
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.write('<script src="data.js?v=' + window.__CACHE_V + '"><\/script>');
+    document.write('<script src="app.js?v=' + window.__CACHE_V + '"><\/script>');
+  </script>
+  <noscript>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </noscript>
+</body>
+</html>
