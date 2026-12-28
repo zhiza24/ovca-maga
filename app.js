@@ -436,8 +436,7 @@
     state.traits = {};
     state.traitStep = 0;
     sfxTap();
-    renderTraitStep();
-    showScreen("screenTraits");
+    startOrb();
   }
 
   function renderTraitStep() {
