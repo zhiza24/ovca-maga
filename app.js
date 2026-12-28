@@ -261,7 +261,7 @@
     $("confirmWitchEyes").src = DATA.assets.witchEyes;
     var video = $("introVideo");
     if (!video.getAttribute("src")) {
-      video.src = DATA.assets.introVideo + "?v=4";
+      video.src = DATA.assets.introVideo + "?v=5";
     }
   }
 
@@ -634,11 +634,11 @@
     var b = branch();
     var pair = state.pair;
     if (!state.bonus) state.bonus = pickRandom(b.bonusQuirks);
-    $("finalEyebrow").textContent = b.finalEyebrow;
-    $("finalCharName").textContent = pair.goodName;
-    $("finalWitchComment").textContent = pair.goodComment || pickRandom(b.finalComments);
-    $("passportSign").textContent = DATA.meta.signature;
-    fillPortrait($("finalPortraitWrap"), pair, "good");
+    if ($("finalEyebrow")) $("finalEyebrow").textContent = b.finalEyebrow;
+    if ($("finalCharName")) $("finalCharName").textContent = pair.goodName;
+    if ($("finalWitchComment")) $("finalWitchComment").textContent = pair.goodComment || pickRandom(b.finalComments);
+    if ($("passportSign")) $("passportSign").textContent = DATA.meta.signature;
+    if ($("finalPortraitWrap")) fillPortrait($("finalPortraitWrap"), pair, "good");
     var saveBtnText = $("btnSaveFinal") && $("btnSaveFinal").querySelector(".btn-gold__text");
     if (saveBtnText) saveBtnText.textContent = state.branchId === "sheep" ? "Сохранить фото любимой" : "Сохранить фото любимого";
     showScreen("screenFinal");
