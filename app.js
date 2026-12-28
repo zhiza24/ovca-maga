@@ -261,7 +261,7 @@
     $("confirmWitchEyes").src = DATA.assets.witchEyes;
     var video = $("introVideo");
     if (!video.getAttribute("src")) {
-      video.src = DATA.assets.introVideo + "?v=3";
+      video.src = DATA.assets.introVideo + "?v=4";
     }
   }
 
@@ -286,13 +286,24 @@
     video.setAttribute("webkit-playsinline", "");
     video.muted = !state.soundOn;
     video.volume = 1;
-    try { video.currentTime = 0; } catch (e) {}
-    var p = video.play();
-    if (p && p.catch) {
-      p.catch(function () {
-        video.muted = true;
-        var p2 = video.play();
-        if (p2 && p2.catch) p2.catch(function () {});
+    try { if (video.readyState >= 1) video.currentTime = 0; } catch (e) {}
+    var tryPlay = function () {
+      var p = video.play();
+      if (p && p.catch) {
+        p.catch(function () {
+          video.muted = true;
+          var p2 = video.play();
+          if (p2 && p2.catch) p2.catch(function () {});
+        });
+      }
+    };
+    tryPlay();
+    if (video.readyState < 2) {
+      video.addEventListener("canplay", function onCanPlay() {
+        video.removeEventListener("canplay", onCanPlay);
+        if (document.getElementById("screenVideo").classList.contains("screen--active") && video.paused) {
+          tryPlay();
+        }
       });
     }
   }

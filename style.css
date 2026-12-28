@@ -402,7 +402,19 @@ html, body {
 
 /* ===================== ЭКРАН 2: ВИДЕО ===================== */
 #screenVideo {
+  display: flex;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
   padding: calc(52px + var(--safe-top)) 10px calc(10px + var(--safe-bottom));
+}
+
+#screenVideo.screen--active {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 5;
 }
 
 .video-frame {
@@ -421,7 +433,7 @@ html, body {
   height: 100%;
   object-fit: cover;
   display: block;
-  background: #09050f;
+  background: transparent;
 }
 
 .video-vignette {
