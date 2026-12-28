@@ -554,6 +554,8 @@
     fg.style.strokeDashoffset = String(RING_LEN * (1 - p / 100));
     var ball = $("orbBall");
     ball.style.filter = "brightness(" + (1 + p / 140) + ") saturate(" + (1 + p / 180) + ")";
+    var wrap = $("orbWrap");
+    if (wrap) wrap.style.setProperty("--orb-glow", (p / 100).toFixed(3));
     if (p > 0) {
       $("orbHandHint").classList.add("is-hidden");
     }
@@ -569,25 +571,67 @@
     if (state.orbProgress >= 100) finishOrb();
   }
 
-  function spawnSpark(x, y) {
+  function spawnSpark(x, y, aroundRim) {
     var box = $("orbSparkles");
-    var rect = $("orbWrap").getBoundingClientRect();
+    if (!box) return;
+    var boxRect = box.getBoundingClientRect();
+    var wrapRect = $("orbWrap").getBoundingClientRect();
+    var px, py, dx, dy;
+    if (aroundRim) {
+      var angle = Math.random() * Math.PI * 2;
+      var radius = wrapRect.width * (0.44 + Math.random() * 0.14);
+      var cx = wrapRect.left + wrapRect.width / 2;
+      var cy = wrapRect.top + wrapRect.height / 2;
+      px = (cx + Math.cos(angle) * radius) - boxRect.left;
+      py = (cy + Math.sin(angle) * radius) - boxRect.top;
+      var dist = 36 + Math.random() * 68;
+      dx = Math.cos(angle) * dist;
+      dy = Math.sin(angle) * dist + (Math.random() * 24 - 8);
+    } else {
+      px = x - boxRect.left + (Math.random() * 22 - 11);
+      py = y - boxRect.top + (Math.random() * 22 - 11);
+      var a = Math.random() * Math.PI * 2;
+      var d = 34 + Math.random() * 68;
+      dx = Math.cos(a) * d;
+      dy = Math.sin(a) * d;
+    }
     var s = document.createElement("span");
-    s.className = "spark";
-    s.style.left = (x - rect.left) + "px";
-    s.style.top = (y - rect.top) + "px";
-    s.style.setProperty("--dx", (Math.random() * 60 - 30) + "px");
-    s.style.setProperty("--dy", (-20 - Math.random() * 50) + "px");
+    var r = Math.random();
+    if (r < 0.36) {
+      s.className = "spark spark--star";
+      s.textContent = Math.random() < 0.5 ? "✦" : "✧";
+      s.style.setProperty("--sz", (12 + Math.random() * 11).toFixed(0) + "px");
+    } else if (r < 0.62) {
+      s.className = "spark spark--violet";
+      s.style.setProperty("--sz", (6 + Math.random() * 7).toFixed(0) + "px");
+    } else {
+      s.className = "spark";
+      s.style.setProperty("--sz", (6 + Math.random() * 8).toFixed(0) + "px");
+    }
+    s.style.left = px + "px";
+    s.style.top = py + "px";
+    s.style.setProperty("--dx", dx.toFixed(1) + "px");
+    s.style.setProperty("--dy", dy.toFixed(1) + "px");
+    s.style.setProperty("--rot", (Math.random() * 220 - 110).toFixed(0) + "deg");
+    var dur = 680 + Math.floor(Math.random() * 360);
+    s.style.setProperty("--dur", dur + "ms");
     box.appendChild(s);
-    setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 750);
+    setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, dur + 60);
+  }
+
+  function spawnOrbBurst(count, x, y) {
+    for (var i = 0; i < count; i++) {
+      spawnSpark(x, y, i % 2 === 1 || x == null);
+    }
   }
 
   function onOrbPointerDown(e) {
     if (state.orbDone) return;
     state.orbRubbing = true;
+    $("orbWrap").classList.add("is-rubbing");
     state.lastPointer = { x: e.clientX, y: e.clientY };
     addOrbProgress(4);
-    spawnSpark(e.clientX, e.clientY);
+    spawnOrbBurst(4, e.clientX, e.clientY);
     try { $("orbWrap").setPointerCapture(e.pointerId); } catch (err) {}
   }
 
@@ -603,12 +647,14 @@
     state.lastPointer = { x: e.clientX, y: e.clientY };
     if (dist < 2) return;
     addOrbProgress(Math.min(6, dist * 0.085));
-    if (Math.random() < 0.55) spawnSpark(e.clientX, e.clientY);
+    spawnSpark(e.clientX, e.clientY, false);
+    if (Math.random() < 0.72) spawnSpark(e.clientX, e.clientY, true);
   }
 
   function onOrbPointerUp() {
     state.orbRubbing = false;
     state.lastPointer = null;
+    if ($("orbWrap")) $("orbWrap").classList.remove("is-rubbing");
   }
 
   function finishOrb() {
@@ -1036,6 +1082,7 @@
     $("btnOrbBoost").addEventListener("click", function () {
       sfxTap();
       addOrbProgress(18);
+      spawnOrbBurst(10);
       var rect = orb.getBoundingClientRect();
       spawnSpark(rect.left + rect.width / 2, rect.top + rect.height / 2);
     });
