@@ -1,20 +1,21 @@
 /* ============================================================================
  * БРАЧНОЕ АГЕНТСТВО 2027 — ОВЦА-КОЛДУНЬЯ (style.css)
- * Роскошный темно-мистический бархат, золотые акценты, мобильный формат 9:16.
+ * Роскошный темно-мистический бархат, резные золотые кнопки, мобильный формат 9:16.
  * ============================================================================ */
 
 :root {
   --bg-deep: #0e0817;
   --bg-mid: #1c102e;
-  --bg-card: rgba(28, 16, 46, 0.82);
-  --gold-light: #f4cf6a;
-  --gold: #d49a2a;
-  --gold-dark: #9a6a14;
-  --gold-glow: rgba(244, 207, 106, 0.45);
+  --bg-card: rgba(28, 16, 46, 0.86);
+  --gold-light: #fff0b8;
+  --gold-mid: #f6cf6a;
+  --gold: #d99a2b;
+  --gold-dark: #a66c14;
+  --gold-glow: rgba(246, 207, 106, 0.5);
   --purple-glow: rgba(138, 75, 214, 0.35);
   --text-main: #fff8ec;
   --text-muted: #d8c9b0;
-  --line-gold: rgba(244, 207, 106, 0.38);
+  --line-gold: rgba(246, 207, 106, 0.45);
   --font-serif: "Cormorant Garamond", "Times New Roman", serif;
   --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
   --safe-top: env(safe-area-inset-top, 0px);
@@ -60,14 +61,14 @@ html, body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(28, 16, 46, 0.55) 0%, rgba(14, 8, 23, 0.85) 100%);
+  background: linear-gradient(180deg, rgba(28, 16, 46, 0.55) 0%, rgba(14, 8, 23, 0.88) 100%);
   box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
 }
 
 @media (min-width: 520px) {
   .stage {
-    border-left: 1px solid rgba(244, 207, 106, 0.15);
-    border-right: 1px solid rgba(244, 207, 106, 0.15);
+    border-left: 1px solid rgba(246, 207, 106, 0.16);
+    border-right: 1px solid rgba(246, 207, 106, 0.16);
   }
 }
 
@@ -77,7 +78,7 @@ html, body {
   top: 0;
   left: 0;
   right: 0;
-  z-index: 20;
+  z-index: 25;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -94,20 +95,20 @@ html, body {
 }
 
 .icon-btn {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  border: 1px solid var(--line-gold);
-  background: rgba(14, 8, 23, 0.72);
-  color: var(--gold-light);
+  border: 1.5px solid rgba(246, 207, 106, 0.72);
+  background: rgba(18, 9, 32, 0.74);
+  color: #ffe6a3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 240, 184, 0.28);
+  transition: transform 0.14s ease, border-color 0.14s ease;
 }
 
 .icon-btn:active {
@@ -123,13 +124,23 @@ html, body {
   padding: calc(54px + var(--safe-top)) 16px calc(14px + var(--safe-bottom));
   opacity: 0;
   transform: translateY(8px);
-  transition: opacity 0.28s ease, transform 0.28s ease;
+  transition: opacity 0.26s ease, transform 0.26s ease;
 }
 
 .screen--active {
   display: flex;
   opacity: 1;
   transform: translateY(0);
+}
+
+.hero-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 18px;
 }
 
 .screen-head {
@@ -146,7 +157,7 @@ html, body {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: var(--gold-light);
+  color: var(--gold-mid);
   text-transform: uppercase;
   margin-bottom: 4px;
   text-shadow: 0 0 12px var(--gold-glow);
@@ -159,7 +170,7 @@ html, body {
   color: #fff6df;
   margin: 0;
   line-height: 1.08;
-  text-shadow: 0 2px 18px rgba(244, 207, 106, 0.25);
+  text-shadow: 0 2px 18px rgba(246, 207, 106, 0.28);
 }
 
 .main-title {
@@ -193,7 +204,7 @@ html, body {
   width: 280px;
   height: 280px;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(244, 207, 106, 0.22) 0%, rgba(138, 75, 214, 0.12) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(246, 207, 106, 0.22) 0%, rgba(138, 75, 214, 0.12) 45%, transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -222,7 +233,7 @@ html, body {
   width: auto;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 24px rgba(244, 207, 106, 0.22));
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 24px rgba(246, 207, 106, 0.22));
   animation: witchFloat 4.5s ease-in-out infinite;
 }
 
@@ -243,7 +254,7 @@ html, body {
   font-family: var(--font-serif);
   font-size: clamp(24px, 6.4vw, 30px);
   font-weight: 700;
-  color: var(--gold-light);
+  color: var(--gold-mid);
   margin-bottom: 10px;
   letter-spacing: 0.02em;
 }
@@ -254,46 +265,76 @@ html, body {
   gap: 10px;
 }
 
-/* ===================== КНОПКИ ===================== */
+/* ===================== РЕЗНЫЕ ЗОЛОТЫЕ И БАРХАТНЫЕ КНОПКИ (в стиле Овцы-2027) ===================== */
 .btn-gold,
-.btn-gold-outline,
-.btn-ghost {
+.btn-velvet {
   position: relative;
-  border: none;
   cursor: pointer;
   font-family: var(--font-sans);
-  font-weight: 700;
+  font-weight: 900;
+  letter-spacing: 0.02em;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   overflow: hidden;
-  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+  border-radius: 999px;
+  transition: transform 0.12s ease, box-shadow 0.14s ease, filter 0.14s ease;
 }
 
 .btn-gold {
-  color: #2a1604;
-  background: linear-gradient(180deg, #ffe39a 0%, #f4cf6a 38%, #d49a2a 100%);
-  border: 1px solid #ffe9b0;
-  box-shadow: 0 8px 22px rgba(212, 154, 42, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  color: #4a2c05;
+  border: 2px solid #fff2be;
+  background: linear-gradient(180deg, #fff5cb 0%, #f6cf6a 36%, #d99a2b 76%, #b57415 100%);
+  box-shadow:
+    0 9px 22px rgba(0, 0, 0, 0.48),
+    0 0 18px rgba(246, 207, 106, 0.34),
+    inset 0 2px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -3px 6px rgba(122, 70, 5, 0.42),
+    inset 0 0 0 4px rgba(140, 82, 8, 0.2);
+  text-shadow: 0 1px 0 rgba(255, 248, 214, 0.65);
+}
+
+/* Внутренняя резная золотая окантовка */
+.btn-gold::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(122, 72, 8, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+
+/* Мини-ромбики по краям резной кнопки */
+.btn-gold::after {
+  content: "✦";
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px;
+  color: rgba(105, 58, 5, 0.65);
+  pointer-events: none;
+}
+
+.btn-gold--xl::after {
+  left: 9px;
+  font-size: 10px;
 }
 
 .btn-gold--xl {
   min-height: 58px;
-  border-radius: 18px;
-  font-size: clamp(15px, 4.2vw, 18px);
-  padding: 12px 8px;
+  font-size: clamp(14px, 4vw, 17px);
+  padding: 12px 14px 12px 20px;
 }
 
-.btn-gold--wide,
-.btn-gold-outline.btn-gold--wide,
-.btn-ghost--wide {
+.btn-gold--wide {
   width: 100%;
-  min-height: 52px;
-  border-radius: 16px;
-  font-size: 16px;
-  padding: 12px 16px;
+  min-height: 56px;
+  font-size: 17px;
+  padding: 12px 28px;
 }
 
 .btn-gold__text {
@@ -304,44 +345,58 @@ html, body {
 .btn-gold__shine {
   position: absolute;
   top: 0;
-  left: -40%;
-  width: 35%;
+  left: -45%;
+  width: 36%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
   transform: skewX(-20deg);
-  animation: shine 3.6s ease-in-out infinite;
+  animation: shine 3.8s ease-in-out infinite;
+  pointer-events: none;
 }
 
 @keyframes shine {
-  0%, 70% { left: -40%; }
-  100% { left: 120%; }
+  0%, 72% { left: -45%; }
+  100% { left: 125%; }
 }
 
-.btn-gold:active,
-.btn-gold-outline:active,
-.btn-ghost:active {
-  transform: scale(0.975);
+.btn-gold:active {
+  transform: scale(0.97);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.44),
+    0 0 12px rgba(246, 207, 106, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.6);
 }
 
-.btn-gold-outline {
-  color: var(--gold-light);
-  background: rgba(28, 16, 46, 0.7);
-  border: 1.5px solid var(--gold);
-  box-shadow: inset 0 0 0 1px rgba(244, 207, 106, 0.15);
+/* Вторичные резные королевские бархатные кнопки с двойной золотой каймой */
+.btn-velvet {
+  color: #fff1c4;
+  border: 1.5px solid #f6cf6a;
+  background: linear-gradient(180deg, #4b2478 0%, #2c134b 54%, #1a0b2e 100%);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.46),
+    inset 0 1px 0 rgba(255, 236, 179, 0.34),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
 }
 
-.btn-ghost {
-  color: var(--text-main);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(244, 207, 106, 0.28);
-}
-
-.btn-ghost--sm {
-  min-height: 38px;
-  padding: 8px 14px;
+.btn-velvet::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
   border-radius: 999px;
+  border: 1px solid rgba(246, 207, 106, 0.35);
+  pointer-events: none;
+}
+
+.btn-velvet:active {
+  transform: scale(0.97);
+}
+
+.btn-velvet--sm {
+  min-height: 40px;
+  padding: 8px 18px;
   font-size: 13px;
-  color: var(--gold-light);
+  font-weight: 800;
 }
 
 /* ===================== ЭКРАН 2: ВИДЕО ===================== */
@@ -356,8 +411,8 @@ html, body {
   border-radius: 22px;
   overflow: hidden;
   border: 1.5px solid var(--line-gold);
-  background: #09050f;
-  box-shadow: 0 0 0 1px rgba(244, 207, 106, 0.08), 0 18px 40px rgba(0, 0, 0, 0.55);
+  background: #09050f url("media/witch_intro_poster.jpg") center / cover no-repeat;
+  box-shadow: 0 0 0 1px rgba(246, 207, 106, 0.1), 0 18px 40px rgba(0, 0, 0, 0.55);
 }
 
 #introVideo {
@@ -365,13 +420,13 @@ html, body {
   height: 100%;
   object-fit: cover;
   display: block;
-  background: #09050f;
+  background: transparent;
 }
 
 .video-vignette {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(14, 8, 23, 0.15) 0%, transparent 28%, transparent 55%, rgba(14, 8, 23, 0.88) 100%);
+  background: linear-gradient(180deg, rgba(14, 8, 23, 0.12) 0%, transparent 28%, transparent 55%, rgba(14, 8, 23, 0.88) 100%);
   pointer-events: none;
 }
 
@@ -389,19 +444,19 @@ html, body {
 /* ===================== РЕПЛИКИ ОВЦЫ ===================== */
 .witch-bubble,
 .witch-speech {
-  background: linear-gradient(180deg, rgba(42, 24, 68, 0.92), rgba(22, 12, 38, 0.94));
+  background: linear-gradient(180deg, rgba(44, 24, 72, 0.94), rgba(22, 12, 38, 0.95));
   border: 1px solid var(--line-gold);
   border-radius: 16px;
   padding: 12px 14px;
   color: #fff4dc;
   font-size: 15px;
-  line-height: 1.4;
+  line-height: 1.42;
   font-weight: 500;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
 }
 
 .witch-speech {
-  margin: 8px 0;
+  margin: 10px 0;
   flex-shrink: 0;
 }
 
@@ -467,13 +522,13 @@ html, body {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   overflow: hidden;
-  border: 1.5px solid rgba(244, 207, 106, 0.7);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 233, 176, 0.15);
+  border: 1.5px solid rgba(246, 207, 106, 0.74);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 233, 176, 0.16);
 }
 
 .tarot-card__back {
   background:
-    radial-gradient(circle at 50% 42%, rgba(244, 207, 106, 0.18), transparent 42%),
+    radial-gradient(circle at 50% 42%, rgba(246, 207, 106, 0.18), transparent 42%),
     linear-gradient(160deg, #3a1d5c 0%, #1a0d2e 55%, #12081f 100%);
   display: flex;
   align-items: center;
@@ -484,7 +539,7 @@ html, body {
   content: "";
   position: absolute;
   inset: 7px;
-  border: 1px solid rgba(244, 207, 106, 0.45);
+  border: 1px solid rgba(246, 207, 106, 0.45);
   border-radius: 10px;
   pointer-events: none;
 }
@@ -493,16 +548,16 @@ html, body {
   width: 62%;
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1.5px solid rgba(244, 207, 106, 0.75);
+  border: 1.5px solid rgba(246, 207, 106, 0.75);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--gold-light);
+  color: var(--gold-mid);
   font-family: var(--font-serif);
   font-size: clamp(22px, 7vw, 32px);
   font-weight: 700;
-  box-shadow: 0 0 18px rgba(244, 207, 106, 0.25), inset 0 0 16px rgba(244, 207, 106, 0.12);
-  background: radial-gradient(circle, rgba(244, 207, 106, 0.12), transparent 70%);
+  box-shadow: 0 0 18px rgba(246, 207, 106, 0.25), inset 0 0 16px rgba(246, 207, 106, 0.12);
+  background: radial-gradient(circle, rgba(246, 207, 106, 0.12), transparent 70%);
 }
 
 .tarot-card__front {
@@ -527,36 +582,40 @@ html, body {
   padding-top: 8px;
 }
 
-/* ===================== ПОРТРЕТЫ ===================== */
-.portrait-card {
+/* ===================== КРУПНЫЕ ФОТО ГЕРОЕВ (До и После) ===================== */
+#screenBadResult,
+#screenFinal,
+#screenConfirm {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.hero-photo-card {
   position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
+  width: 100%;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  margin: 2px 0;
+  margin: 4px 0 6px;
 }
 
-.portrait-frame {
+.hero-photo-frame {
   position: relative;
-  height: 100%;
-  max-height: 100%;
+  width: 100%;
   aspect-ratio: 1 / 1;
-  max-width: 100%;
-  border-radius: 18px;
+  border-radius: 22px;
   overflow: hidden;
-  border: 2px solid rgba(244, 207, 106, 0.75);
+  border: 2.5px solid rgba(246, 207, 106, 0.85);
   box-shadow:
-    0 0 0 4px rgba(14, 8, 23, 0.7),
-    0 0 0 5px rgba(244, 207, 106, 0.35),
-    0 16px 36px rgba(0, 0, 0, 0.55);
+    0 0 0 4px rgba(14, 8, 23, 0.72),
+    0 0 0 5.5px rgba(246, 207, 106, 0.36),
+    0 18px 40px rgba(0, 0, 0, 0.6);
   background: #1a1224;
 }
 
-.portrait-frame img,
-.portrait-frame .placeholder-art {
+.hero-photo-frame img,
+.hero-photo-frame .placeholder-art {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -565,7 +624,7 @@ html, body {
 
 .portrait-tagline {
   margin-top: 8px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-muted);
   text-align: center;
   font-weight: 600;
@@ -576,36 +635,41 @@ html, body {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.12em;
-  color: #2a1604;
-  background: linear-gradient(180deg, #ffe39a, #d49a2a);
+  color: #3a2004;
+  background: linear-gradient(180deg, #fff1be, #d99a2b);
   border-radius: 999px;
-  padding: 5px 12px;
+  padding: 5px 13px;
   margin-bottom: 6px;
 }
 
 .seal-badge {
   position: absolute;
-  right: 8%;
-  bottom: 10px;
-  transform: rotate(-8deg);
-  border: 2px solid rgba(212, 60, 60, 0.85);
-  color: #ffd0d0;
-  background: rgba(90, 12, 24, 0.72);
+  right: 12px;
+  bottom: 12px;
+  transform: rotate(-7deg);
+  border: 2px solid rgba(220, 66, 66, 0.9);
+  color: #ffd6d6;
+  background: rgba(92, 12, 24, 0.78);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  padding: 6px 10px;
+  padding: 6px 11px;
   border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
   pointer-events: none;
 }
 
 .action-stack {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   flex-shrink: 0;
   margin-top: 6px;
+}
+
+.action-stack--final {
+  margin-top: 4px;
+  margin-bottom: 14px;
 }
 
 /* ===================== ЭКРАН 5: ХАРАКТЕРИСТИКИ ===================== */
@@ -620,13 +684,13 @@ html, body {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: rgba(244, 207, 106, 0.22);
-  border: 1px solid rgba(244, 207, 106, 0.35);
+  background: rgba(246, 207, 106, 0.22);
+  border: 1px solid rgba(246, 207, 106, 0.35);
 }
 
 .step-dot.is-done,
 .step-dot.is-current {
-  background: var(--gold-light);
+  background: var(--gold-mid);
   box-shadow: 0 0 10px var(--gold-glow);
 }
 
@@ -635,25 +699,26 @@ html, body {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
   overflow-y: auto;
-  padding: 2px 2px 6px;
+  padding: 2px 2px 8px;
   -webkit-overflow-scrolling: touch;
 }
 
 .trait-btn {
+  position: relative;
   width: 100%;
   text-align: left;
-  border-radius: 14px;
-  border: 1px solid rgba(244, 207, 106, 0.38);
-  background: linear-gradient(180deg, rgba(48, 28, 76, 0.9), rgba(24, 14, 40, 0.92));
+  border-radius: 16px;
+  border: 1.5px solid rgba(246, 207, 106, 0.44);
+  background: linear-gradient(180deg, rgba(54, 28, 86, 0.92), rgba(24, 12, 42, 0.95));
   color: #fff6e4;
   font-family: var(--font-sans);
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   padding: 14px 16px;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 236, 179, 0.18);
   transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
 }
 
@@ -663,12 +728,192 @@ html, body {
 }
 
 .trait-btn.is-picked {
-  border-color: var(--gold-light);
-  background: linear-gradient(180deg, rgba(90, 58, 20, 0.85), rgba(48, 28, 12, 0.9));
-  color: #ffe9b0;
+  border-color: #fff2be;
+  background: linear-gradient(180deg, #f6cf6a 0%, #c9861d 100%);
+  color: #3e2204;
 }
 
-/* ===================== ЭКРАН 6: ШАР ===================== */
+/* ===================== ПАСПОРТ С ГЛАЗАМИ ОВЦЫ СВЕРХУ + КРУГЛАЯ ПЕЧАТЬ ===================== */
+.passport-peeking-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.passport-peeking-wrap--final {
+  margin-top: 10px;
+}
+
+.witch-eyes-peek {
+  position: relative;
+  z-index: 3;
+  width: 148px;
+  height: auto;
+  display: block;
+  margin-bottom: -22px;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
+}
+
+.passport-box {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  border-radius: 20px;
+  border: 2px solid rgba(246, 207, 106, 0.72);
+  background: linear-gradient(180deg, rgba(40, 22, 66, 0.96), rgba(16, 9, 28, 0.98));
+  padding: 24px 16px 16px;
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 4px rgba(246, 207, 106, 0.12);
+}
+
+.passport-box--peeking {
+  padding-top: 28px;
+}
+
+.passport-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold-mid);
+  text-align: center;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.passport-rows {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.passport-row {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.38;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(246, 207, 106, 0.2);
+}
+
+.passport-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.passport-row dt {
+  margin: 0;
+  color: var(--gold-mid);
+  font-weight: 700;
+}
+
+.passport-row dd {
+  margin: 0;
+  color: #fff6e6;
+  font-weight: 600;
+}
+
+.passport-note {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #ffecc2;
+  font-style: italic;
+}
+
+.passport-sign {
+  margin-top: 12px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--gold-mid);
+}
+
+/* Круглая золотая печать ПОДТВЕРЖДАЮ */
+.seal-btn-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+  margin-bottom: 4px;
+}
+
+.seal-confirm-btn {
+  position: relative;
+  width: 138px;
+  height: 138px;
+  border-radius: 50%;
+  border: 3px solid #fff3c4;
+  background: radial-gradient(circle at 32% 28%, #fff4c4 0%, #f6cf6a 38%, #d49222 76%, #9e610d 100%);
+  color: #3d2103;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.52),
+    0 0 26px rgba(246, 207, 106, 0.45),
+    inset 0 2px 3px rgba(255, 255, 255, 0.7),
+    inset 0 -5px 10px rgba(105, 58, 5, 0.45);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  animation: sealPulse 2.4s ease-in-out infinite;
+}
+
+.seal-confirm-btn__ring {
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(90, 48, 4, 0.65);
+  pointer-events: none;
+}
+
+.seal-confirm-btn__star {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: rgba(74, 40, 4, 0.85);
+}
+
+.seal-confirm-btn__label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: #3a1f02;
+  text-shadow: 0 1px 0 rgba(255, 248, 214, 0.65);
+}
+
+.seal-confirm-btn__sub {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: rgba(74, 40, 4, 0.78);
+}
+
+.seal-confirm-btn:active,
+.seal-confirm-btn.is-stamped {
+  animation: none;
+  transform: scale(0.9) rotate(-8deg);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.55),
+    0 0 34px rgba(255, 224, 130, 0.8),
+    inset 0 3px 8px rgba(90, 48, 4, 0.45);
+}
+
+@keyframes sealPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+/* ===================== ЭКРАН 6: МАГИЧЕСКИЙ ШАР (iOS Safari fix — строго круглый!) ===================== */
 #screenOrb {
   align-items: center;
 }
@@ -684,13 +929,15 @@ html, body {
 
 .orb-wrap {
   position: relative;
-  width: min(72vw, 280px);
-  height: min(72vw, 280px);
+  width: min(74vw, 286px);
+  height: min(74vw, 286px);
+  border-radius: 50%;
   touch-action: none;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: transparent;
 }
 
 .orb-ring {
@@ -699,6 +946,7 @@ html, body {
   width: 100%;
   height: 100%;
   transform: rotate(-90deg);
+  pointer-events: none;
 }
 
 .orb-ring__bg,
@@ -708,51 +956,56 @@ html, body {
 }
 
 .orb-ring__bg {
-  stroke: rgba(244, 207, 106, 0.18);
+  stroke: rgba(246, 207, 106, 0.18);
 }
 
 .orb-ring__fg {
-  stroke: #f4cf6a;
+  stroke: #f6cf6a;
   stroke-linecap: round;
   stroke-dasharray: 678.6;
   stroke-dashoffset: 678.6;
-  filter: drop-shadow(0 0 6px rgba(244, 207, 106, 0.7));
+  filter: drop-shadow(0 0 6px rgba(246, 207, 106, 0.72));
   transition: stroke-dashoffset 0.08s linear;
 }
 
+/* Строгая круглая маска на iOS Safari — без прямоугольного вылезания blur/gradient */
 .orb-ball {
   position: relative;
   width: 74%;
   height: 74%;
   border-radius: 50%;
   overflow: hidden;
+  isolation: isolate;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  mask-image: radial-gradient(white, black);
+  clip-path: circle(50% at 50% 50%);
+  -webkit-clip-path: circle(50% at 50% 50%);
   background:
     radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55), transparent 28%),
-    radial-gradient(circle at 50% 55%, #b56bff 0%, #6a2db8 42%, #2a0f55 78%, #140824 100%);
+    radial-gradient(circle at 50% 55%, #b56bff 0%, #6a2db8 44%, #2a0f55 78%, #140824 100%);
   box-shadow:
-    0 0 30px rgba(168, 92, 255, 0.55),
-    0 0 60px rgba(244, 207, 106, 0.18),
-    inset -12px -16px 30px rgba(0, 0, 0, 0.45),
+    inset -12px -16px 30px rgba(0, 0, 0, 0.48),
     inset 10px 12px 24px rgba(255, 255, 255, 0.18);
-  border: 2px solid rgba(244, 207, 106, 0.55);
+  border: 2px solid rgba(246, 207, 106, 0.65);
 }
 
 .orb-core {
   position: absolute;
-  inset: 22%;
+  inset: 16%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 230, 160, 0.85), rgba(180, 90, 255, 0.25) 55%, transparent 72%);
-  filter: blur(2px);
+  background: radial-gradient(circle, rgba(255, 234, 170, 0.88) 0%, rgba(180, 90, 255, 0.28) 54%, transparent 72%);
   animation: orbPulse 2.4s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .orb-swirl {
   position: absolute;
-  inset: -20%;
-  background: conic-gradient(from 0deg, transparent, rgba(244, 207, 106, 0.35), transparent 40%, rgba(180, 120, 255, 0.4), transparent 75%);
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent, rgba(246, 207, 106, 0.34), transparent 40%, rgba(180, 120, 255, 0.38), transparent 75%);
   animation: orbSpin 6s linear infinite;
-  mix-blend-mode: screen;
-  opacity: 0.8;
+  opacity: 0.78;
+  pointer-events: none;
 }
 
 .orb-glare {
@@ -762,13 +1015,14 @@ html, body {
   width: 28%;
   height: 18%;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.55);
-  filter: blur(4px);
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0) 72%);
+  pointer-events: none;
 }
 
 .orb-percent {
   position: absolute;
   inset: 0;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -777,11 +1031,47 @@ html, body {
   font-weight: 700;
   color: #fff6df;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+/* Подсказка-палец, движущийся по кругу пока 0% */
+.orb-hand-hint {
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: handOrbit 2.4s linear infinite;
+  transition: opacity 0.28s ease;
+}
+
+.orb-hand-hint.is-hidden {
+  opacity: 0;
+}
+
+.orb-hand-icon {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.75));
+  animation: handCounter 2.4s linear infinite;
+}
+
+@keyframes handOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes handCounter {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to { transform: translateX(-50%) rotate(-360deg); }
 }
 
 .orb-sparkles {
   position: absolute;
   inset: 0;
+  border-radius: 50%;
   pointer-events: none;
 }
 
@@ -791,7 +1081,7 @@ html, body {
   height: 8px;
   border-radius: 50%;
   background: #ffe39a;
-  box-shadow: 0 0 10px #f4cf6a;
+  box-shadow: 0 0 10px #f6cf6a;
   pointer-events: none;
   animation: sparkFly 0.7s ease-out forwards;
 }
@@ -823,7 +1113,7 @@ html, body {
 .orb-flash {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle, rgba(255, 236, 180, 0.95), rgba(244, 207, 106, 0.4) 40%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 236, 180, 0.95), rgba(246, 207, 106, 0.4) 40%, transparent 70%);
   opacity: 0;
   pointer-events: none;
   z-index: 15;
@@ -839,87 +1129,6 @@ html, body {
   100% { opacity: 0; }
 }
 
-/* ===================== ЭКРАН 7: ФИНАЛ ===================== */
-#screenFinal {
-  padding-left: 14px;
-  padding-right: 14px;
-}
-
-.final-scroll {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 8px;
-}
-
-#screenFinal .portrait-card {
-  flex: 0 0 auto;
-  height: min(42vh, 340px);
-}
-
-.passport-box {
-  margin-top: 4px;
-  border-radius: 16px;
-  border: 1px solid var(--line-gold);
-  background: linear-gradient(180deg, rgba(36, 20, 58, 0.92), rgba(16, 9, 28, 0.95));
-  padding: 12px 14px 10px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-}
-
-.passport-title {
-  font-family: var(--font-serif);
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--gold-light);
-  text-align: center;
-  letter-spacing: 0.06em;
-  margin-bottom: 8px;
-}
-
-.passport-rows {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.passport-row {
-  display: grid;
-  grid-template-columns: 118px 1fr;
-  gap: 8px;
-  font-size: 14px;
-  line-height: 1.35;
-}
-
-.passport-row dt {
-  margin: 0;
-  color: var(--gold-light);
-  font-weight: 700;
-}
-
-.passport-row dd {
-  margin: 0;
-  color: #fff6e6;
-  font-weight: 500;
-}
-
-.passport-sign {
-  margin-top: 10px;
-  text-align: center;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 16px;
-  color: var(--gold-light);
-}
-
-.action-stack--final {
-  margin-top: 12px;
-  margin-bottom: 8px;
-}
-
 /* ===================== ЗАГЛУШКИ ДЛЯ ОВЦЫ ===================== */
 .placeholder-art {
   width: 100%;
@@ -932,20 +1141,20 @@ html, body {
   text-align: center;
   padding: 16px;
   background:
-    radial-gradient(circle at 50% 35%, rgba(244, 207, 106, 0.16), transparent 46%),
+    radial-gradient(circle at 50% 35%, rgba(246, 207, 106, 0.16), transparent 46%),
     linear-gradient(165deg, #3a2158 0%, #1a0e2c 60%, #10081c 100%);
-  color: var(--gold-light);
+  color: var(--gold-mid);
 }
 
 .placeholder-art__emoji {
-  font-size: clamp(48px, 16vw, 84px);
+  font-size: clamp(54px, 18vw, 92px);
   line-height: 1;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
 }
 
 .placeholder-art__label {
   font-family: var(--font-serif);
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
   color: #fff1cc;
 }
@@ -975,7 +1184,7 @@ html, body {
 .modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(6, 3, 12, 0.78);
+  background: rgba(6, 3, 12, 0.8);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
@@ -987,10 +1196,10 @@ html, body {
   max-height: min(92dvh, 860px);
   overflow: auto;
   border-radius: 22px;
-  border: 1px solid var(--line-gold);
+  border: 1.5px solid var(--line-gold);
   background: linear-gradient(180deg, #24143c 0%, #120a1e 100%);
   padding: 22px 16px 16px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
 }
 
 .modal-card--sm {
@@ -1001,21 +1210,23 @@ html, body {
   position: absolute;
   top: 10px;
   right: 10px;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  border: 1px solid var(--line-gold);
-  background: rgba(14, 8, 23, 0.8);
-  color: var(--gold-light);
-  font-size: 16px;
+  border: 1.5px solid #fff0b8;
+  background: linear-gradient(180deg, #fff3c4, #d99a2b);
+  color: #4a2c05;
+  font-size: 17px;
+  font-weight: 900;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
 }
 
 .modal-title {
-  margin: 0 36px 8px 0;
+  margin: 0 40px 8px 0;
   font-family: var(--font-serif);
   font-size: 28px;
   color: #fff4d8;
@@ -1031,7 +1242,7 @@ html, body {
 .modal-preview-wrap {
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid rgba(244, 207, 106, 0.35);
+  border: 1px solid rgba(246, 207, 106, 0.35);
   background: #0b0614;
   margin-bottom: 12px;
   max-height: 58dvh;
@@ -1045,18 +1256,21 @@ html, body {
   height: auto;
   max-height: 58dvh;
   object-fit: contain;
+  -webkit-user-select: auto;
+  user-select: auto;
+  -webkit-touch-callout: default;
 }
 
 .modal-actions {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 /* Мелкие экраны */
 @media (max-height: 700px) {
   .main-title { font-size: 28px; }
-  .btn-gold--xl { min-height: 50px; }
+  .btn-gold--xl { min-height: 52px; }
   .witch-speech { font-size: 14px; padding: 10px 12px; }
-  #screenFinal .portrait-card { height: min(36vh, 280px); }
+  .seal-confirm-btn { width: 122px; height: 122px; }
 }

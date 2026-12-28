@@ -1,13 +1,14 @@
 /* ============================================================================
  * БРАЧНОЕ АГЕНТСТВО 2027 — ОВЦА-КОЛДУНЬЯ (app.js)
  * Механика:
- * 1) Вход: «Козел мечты» / «Овца мечты»
+ * 1) Вход: «Козел мечты» (для женщин) / «Овца мечты» (для мужчин)
  * 2) Видео Овцы-колдуньи + кнопка «Вытянуть карту»
  * 3) 6 карт Таро рубашкой вверх (антиповтор через localStorage)
- * 4) Результат «До» + «Сохранить фото» / «Нафиячить идеал!»
+ * 4) Крупное фото «До» + «Нафиячить идеал!» / «Сохранить фото»
  * 5) 4 шага характеристик с репликами Овцы
- * 6) Потереть магический шар до 100%
- * 7) Идеал «После» + паспорт 2027 + заставка 9:16 и карточка 4:5
+ * 6) Паспорт заказа с глазами Овцы сверху и круглой печатью «ПОДТВЕРЖДАЮ»
+ * 7) Потереть магический шар по кругу до 100%
+ * 8) Крупное фото «После» + «Сохранить фото» + «Собрать еще раз» + Паспорт ниже
  *
  * Все тексты и пути к картинкам лежат в data.js.
  * ============================================================================ */
@@ -18,7 +19,7 @@
   var DATA = window.GAME_DATA;
   var CACHE_V = window.__CACHE_V || Date.now();
 
-  /* Автообновление картинок: к каждому пути добавляется метка времени открытия страницы */
+  /* Автообновление картинок и видео: к каждому пути добавляется метка времени */
   function assetUrl(path) {
     if (!path) return "";
     if (path.indexOf("data:") === 0 || path.indexOf("blob:") === 0) return path;
@@ -47,7 +48,7 @@
     return DATA.branches[state.branchId];
   }
 
-  /* ---------- Звук: короткие магические сигналы через Web Audio ---------- */
+  /* ---------- Звук: магические сигналы через Web Audio ---------- */
   var audioCtx = null;
 
   function ensureAudio() {
@@ -82,7 +83,14 @@
   }
 
   function sfxTap() { beep(520, 0.12, "triangle", 0.04); }
-  function sfxFlip() { beep(340, 0.18, "sine", 0.05); setTimeout(function () { beep(680, 0.22, "triangle", 0.04); }, 120); }
+  function sfxStamp() {
+    beep(180, 0.14, "sine", 0.07);
+    setTimeout(function () { beep(640, 0.22, "triangle", 0.05); }, 90);
+  }
+  function sfxFlip() {
+    beep(340, 0.18, "sine", 0.05);
+    setTimeout(function () { beep(680, 0.22, "triangle", 0.04); }, 120);
+  }
   function sfxMagic() {
     beep(420, 0.25, "sine", 0.05);
     setTimeout(function () { beep(640, 0.28, "triangle", 0.05); }, 140);
@@ -97,21 +105,31 @@
   }
 
   /* ---------- Экраны ---------- */
-  var SCREENS = ["screenIntro", "screenVideo", "screenTarot", "screenBadResult", "screenTraits", "screenOrb", "screenFinal"];
+  var SCREENS = [
+    "screenIntro",
+    "screenVideo",
+    "screenTarot",
+    "screenBadResult",
+    "screenTraits",
+    "screenConfirm",
+    "screenOrb",
+    "screenFinal"
+  ];
 
   function showScreen(id) {
     SCREENS.forEach(function (sid) {
       var el = $(sid);
-      var on = sid === id;
-      el.classList.toggle("screen--active", on);
+      if (!el) return;
+      el.classList.toggle("screen--active", sid === id);
     });
     $("btnHome").hidden = id === "screenIntro";
     if (id !== "screenVideo") {
       var video = $("introVideo");
       if (video && !video.paused) video.pause();
     }
-    if (id === "screenFinal") {
-      var sc = $("screenFinal").querySelector(".final-scroll");
+    var active = $(id);
+    if (active) {
+      var sc = active.querySelector(".hero-scroll");
       if (sc) sc.scrollTop = 0;
     }
   }
@@ -142,9 +160,9 @@
     var sub = kind === "good" ? "Портрет скоро появится" : "Пока без портрета";
     return (
       '<div class="placeholder-art" role="img" aria-label="' + escapeHtml(label) + '">' +
-        '<div class="placeholder-art__emoji">' + emoji + '</div>' +
-        '<div class="placeholder-art__label">' + escapeHtml(label) + '</div>' +
-        '<div class="placeholder-art__sub">' + escapeHtml(sub) + '</div>' +
+        '<div class="placeholder-art__emoji">' + emoji + "</div>" +
+        '<div class="placeholder-art__label">' + escapeHtml(label) + "</div>" +
+        '<div class="placeholder-art__sub">' + escapeHtml(sub) + "</div>" +
       "</div>"
     );
   }
@@ -206,7 +224,6 @@
     try { localStorage.setItem(seenKey(), JSON.stringify(arr)); } catch (e) {}
   }
 
-  /* Выбирает индекс пары 1..6, который еще не выпадал, пока не пройдут все */
   function pickPairIndex() {
     var pairs = branch().pairs;
     var ids = pairs.map(function (p) { return p.id; });
@@ -238,6 +255,13 @@
     $("btnChooseGoat").querySelector(".btn-gold__text").textContent = DATA.branches.goat.buttonLabel;
     $("btnChooseSheep").querySelector(".btn-gold__text").textContent = DATA.branches.sheep.buttonLabel;
     $("introWitchImg").src = assetUrl(DATA.assets.witchFull);
+    $("confirmWitchEyes").src = assetUrl(DATA.assets.witchEyes);
+    $("finalWitchEyes").src = assetUrl(DATA.assets.witchEyes);
+    /* Подгружаем видео и постер заранее, чтобы не было черной вспышки на 2-м экране */
+    var video = $("introVideo");
+    video.poster = assetUrl(DATA.assets.introPoster);
+    video.src = assetUrl(DATA.assets.introVideo);
+    video.setAttribute("data-src", DATA.assets.introVideo);
   }
 
   function startBranch(id) {
@@ -254,23 +278,16 @@
   /* ---------- Экран 2: видео ---------- */
   function playIntroVideo() {
     var video = $("introVideo");
-    var b = branch();
     $("videoCaption").textContent = state.branchId === "sheep" ? DATA.video.captionSheep : DATA.video.captionGoat;
     $("btnSkipVideo").querySelector(".btn-gold__text").textContent = DATA.video.skipButton;
-    video.poster = assetUrl(DATA.assets.introPoster);
-    if (video.getAttribute("data-src") !== DATA.assets.introVideo) {
-      video.src = assetUrl(DATA.assets.introVideo);
-      video.setAttribute("data-src", DATA.assets.introVideo);
-    }
     video.playsInline = true;
     video.setAttribute("playsinline", "");
     video.setAttribute("webkit-playsinline", "");
     video.muted = !state.soundOn;
-    video.currentTime = 0;
+    try { video.currentTime = 0; } catch (e) {}
     var p = video.play();
     if (p && p.catch) {
       p.catch(function () {
-        /* Если браузер запретил звук — запускаем без звука, картинка все равно идет */
         video.muted = true;
         var p2 = video.play();
         if (p2 && p2.catch) p2.catch(function () {});
@@ -347,13 +364,14 @@
   }
 
   function renderTraitStep() {
-    var steps = branch().traitsSteps;
+    var b = branch();
+    var steps = b.traitsSteps;
     var step = steps[state.traitStep];
     $("traitStepLabel").textContent = "ШАГ " + (state.traitStep + 1) + " ИЗ " + steps.length;
     $("traitQuestion").textContent = step.question;
-    $("traitWitchReply").textContent = state.traitStep === 0
-      ? "«Выбирай внимательно. Я все записываю и потом ничего не забуду!»"
-      : $("traitWitchReply").textContent;
+    if (state.traitStep === 0) {
+      $("traitWitchReply").textContent = b.traitIntroReply;
+    }
 
     var dots = $("traitDots");
     dots.innerHTML = "";
@@ -392,9 +410,48 @@
         state.traitStep += 1;
         renderTraitStep();
       } else {
-        startOrb();
+        showConfirmPassport();
       }
-    }, 850);
+    }, 820);
+  }
+
+  /* ---------- Экран 5.5: Паспорт подтверждения с печатью ПОДТВЕРЖДАЮ ---------- */
+  var confirmBusy = false;
+
+  function showConfirmPassport() {
+    var b = branch();
+    confirmBusy = false;
+    state.bonus = pickRandom(b.bonusQuirks);
+    $("confirmTitle").textContent = b.confirmTitle;
+    $("confirmWitchNote").textContent = b.confirmNote;
+    var sealBtn = $("btnConfirmOrder");
+    sealBtn.classList.remove("is-stamped");
+
+    var box = $("confirmRows");
+    box.innerHTML = "";
+    b.traitsSteps.forEach(function (step) {
+      var wrap = document.createElement("div");
+      wrap.className = "passport-row";
+      wrap.innerHTML = "<dt>" + escapeHtml(step.label) + "</dt><dd>" + escapeHtml(state.traits[step.key] || "—") + "</dd>";
+      box.appendChild(wrap);
+    });
+    var bonusRow = document.createElement("div");
+    bonusRow.className = "passport-row";
+    bonusRow.innerHTML = "<dt>Бонус Овцы</dt><dd>" + escapeHtml(state.bonus) + "</dd>";
+    box.appendChild(bonusRow);
+
+    showScreen("screenConfirm");
+  }
+
+  function onConfirmSealClick() {
+    if (confirmBusy) return;
+    confirmBusy = true;
+    sfxStamp();
+    $("btnConfirmOrder").classList.add("is-stamped");
+    setTimeout(function () {
+      confirmBusy = false;
+      startOrb();
+    }, 340);
   }
 
   /* ---------- Экран 6: шар ---------- */
@@ -408,6 +465,7 @@
     $("orbTitle").textContent = DATA.orb.title;
     $("orbSub").textContent = DATA.orb.sub;
     $("orbWitchLine").textContent = DATA.orb.lines[0];
+    $("orbHandHint").classList.remove("is-hidden");
     updateOrbUi();
     showScreen("screenOrb");
   }
@@ -420,6 +478,9 @@
     fg.style.strokeDashoffset = String(RING_LEN * (1 - p / 100));
     var ball = $("orbBall");
     ball.style.filter = "brightness(" + (1 + p / 140) + ") saturate(" + (1 + p / 180) + ")";
+    if (p > 0) {
+      $("orbHandHint").classList.add("is-hidden");
+    }
     var lines = DATA.orb.lines;
     var idx = Math.min(lines.length - 1, Math.floor((p / 100) * lines.length));
     $("orbWitchLine").textContent = lines[idx];
@@ -495,7 +556,7 @@
   function showFinal() {
     var b = branch();
     var pair = state.pair;
-    state.bonus = pickRandom(b.bonusQuirks);
+    if (!state.bonus) state.bonus = pickRandom(b.bonusQuirks);
     $("finalEyebrow").textContent = b.finalEyebrow;
     $("finalCharName").textContent = pair.goodName;
     $("finalWitchComment").textContent = pair.goodComment || pickRandom(b.finalComments);
@@ -529,7 +590,7 @@
     });
   }
 
-  /* ---------- Canvas: сохранение ---------- */
+  /* ---------- Canvas: сохранение фото ---------- */
   function roundRect(ctx, x, y, w, h, r) {
     var rr = Math.min(r, w / 2, h / 2);
     ctx.beginPath();
@@ -585,7 +646,7 @@
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.font = Math.round(h * 0.28) + "px serif";
-    ctx.fillStyle = "#f4cf6a";
+    ctx.fillStyle = "#f6cf6a";
     ctx.fillText(kind === "good" ? (pair.goodEmoji || "✨") : (pair.badEmoji || "🐑"), x + w / 2, y + h * 0.46);
     ctx.font = "600 " + Math.round(h * 0.055) + "px Montserrat, sans-serif";
     ctx.fillStyle = "#fff1cc";
@@ -594,11 +655,11 @@
 
   function drawGoldFrame(ctx, x, y, w, h, r) {
     ctx.save();
-    ctx.strokeStyle = "#f4cf6a";
+    ctx.strokeStyle = "#f6cf6a";
     ctx.lineWidth = 6;
     roundRect(ctx, x, y, w, h, r);
     ctx.stroke();
-    ctx.strokeStyle = "rgba(255, 233, 176, 0.55)";
+    ctx.strokeStyle = "rgba(255, 240, 184, 0.55)";
     ctx.lineWidth = 2;
     roundRect(ctx, x + 10, y + 10, w - 20, h - 20, Math.max(8, r - 6));
     ctx.stroke();
@@ -616,7 +677,7 @@
     for (var i = 0; i < 70; i++) {
       var sx = (i * 97) % w;
       var sy = (i * 173) % h;
-      ctx.fillStyle = "rgba(244, 207, 106," + (0.15 + (i % 5) * 0.08) + ")";
+      ctx.fillStyle = "rgba(246, 207, 106," + (0.15 + (i % 5) * 0.08) + ")";
       ctx.beginPath();
       ctx.arc(sx, sy, 1.2 + (i % 3) * 0.6, 0, Math.PI * 2);
       ctx.fill();
@@ -655,53 +716,54 @@
     var pair = state.pair;
     var canvas = document.createElement("canvas");
     canvas.width = 1080;
-    canvas.height = 1350;
+    canvas.height = 1920;
     var ctx = canvas.getContext("2d");
-    paintBackground(ctx, 1080, 1350);
+    paintBackground(ctx, 1080, 1920);
 
     ctx.textAlign = "center";
-    ctx.fillStyle = "#f4cf6a";
+    ctx.fillStyle = "#f6cf6a";
     ctx.font = "700 36px Montserrat, sans-serif";
-    ctx.fillText("БРАЧНОЕ АГЕНТСТВО 2027", 540, 90);
+    ctx.fillText("БРАЧНОЕ АГЕНТСТВО 2027", 540, 120);
 
     ctx.fillStyle = "#fff6df";
-    ctx.font = "700 72px 'Cormorant Garamond', serif";
-    ctx.fillText("ВЕРСИЯ СУДЬБЫ", 540, 175);
+    ctx.font = "700 78px 'Cormorant Garamond', serif";
+    ctx.fillText("ВЕРСИЯ СУДЬБЫ", 540, 215);
 
     var img = await loadImage(pair.badImg);
-    var px = 190, py = 220, pw = 700, ph = 700;
+    var px = 90, py = 270, pw = 900, ph = 900;
     ctx.save();
-    roundRect(ctx, px, py, pw, ph, 28);
+    roundRect(ctx, px, py, pw, ph, 32);
     ctx.clip();
     if (img) drawCover(ctx, img, px, py, pw, ph);
     else drawPlaceholder(ctx, pair, "bad", px, py, pw, ph);
     ctx.restore();
-    drawGoldFrame(ctx, px, py, pw, ph, 28);
+    drawGoldFrame(ctx, px, py, pw, ph, 32);
 
     ctx.fillStyle = "#ffe9b0";
-    ctx.font = "700 54px 'Cormorant Garamond', serif";
-    ctx.fillText(pair.badName, 540, 990);
+    ctx.font = "700 62px 'Cormorant Garamond', serif";
+    ctx.fillText(pair.badName, 540, 1265);
 
     ctx.fillStyle = "#d8c9b0";
-    ctx.font = "600 32px Montserrat, sans-serif";
-    ctx.fillText(pair.badTitle, 540, 1040);
+    ctx.font = "600 34px Montserrat, sans-serif";
+    ctx.fillText(pair.badTitle, 540, 1325);
 
     ctx.fillStyle = "#fff4dc";
-    ctx.font = "500 30px Montserrat, sans-serif";
+    ctx.font = "500 34px Montserrat, sans-serif";
     var lines = wrapText(ctx, pair.badComment, 900);
-    lines.slice(0, 4).forEach(function (ln, i) {
-      ctx.fillText(ln, 540, 1100 + i * 40);
+    lines.slice(0, 5).forEach(function (ln, i) {
+      ctx.fillText(ln, 540, 1410 + i * 48);
     });
 
-    ctx.fillStyle = "#f4cf6a";
-    ctx.font = "italic 600 32px 'Cormorant Garamond', serif";
-    ctx.fillText(DATA.meta.signature, 540, 1300);
+    ctx.fillStyle = "#f6cf6a";
+    ctx.font = "italic 600 36px 'Cormorant Garamond', serif";
+    ctx.fillText(DATA.meta.signature, 540, 1835);
 
     var blob = await canvasToBlob(canvas);
     if (blob) openSaveModal(blob, "versiya-sudby-2027.png", "Фото версии судьбы");
   }
 
-  async function renderWallpaper() {
+  async function renderFinalPhoto() {
+    var b = branch();
     var pair = state.pair;
     var canvas = document.createElement("canvas");
     canvas.width = 1080;
@@ -710,17 +772,16 @@
     paintBackground(ctx, 1080, 1920);
 
     ctx.textAlign = "center";
-    ctx.fillStyle = "#f4cf6a";
+    ctx.fillStyle = "#f6cf6a";
     ctx.font = "700 34px Montserrat, sans-serif";
-    ctx.fillText("КОЛЛЕКЦИЯ 2027", 540, 110);
+    ctx.fillText("КОЛЛЕКЦИЯ 2027", 540, 100);
 
     ctx.fillStyle = "#fff6df";
     ctx.font = "700 78px 'Cormorant Garamond', serif";
-    var title = state.branchId === "sheep" ? "ТВОЯ ОВЦА МЕЧТЫ" : "ТВОЙ КОЗЕЛ МЕЧТЫ";
-    ctx.fillText(title, 540, 200);
+    ctx.fillText(b.wallpaperTitle, 540, 188);
 
     var img = await loadImage(pair.goodImg);
-    var px = 150, py = 250, pw = 780, ph = 780;
+    var px = 120, py = 232, pw = 840, ph = 840;
     ctx.save();
     roundRect(ctx, px, py, pw, ph, 32);
     ctx.clip();
@@ -730,131 +791,53 @@
     drawGoldFrame(ctx, px, py, pw, ph, 32);
 
     /* Паспорт */
-    var bx = 90, by = 1080, bw = 900, bh = 640;
-    ctx.fillStyle = "rgba(20, 10, 34, 0.78)";
+    var bx = 80, by = 1110, bw = 920, bh = 630;
+    ctx.fillStyle = "rgba(20, 10, 34, 0.82)";
     roundRect(ctx, bx, by, bw, bh, 28);
     ctx.fill();
-    ctx.strokeStyle = "rgba(244, 207, 106, 0.7)";
+    ctx.strokeStyle = "rgba(246, 207, 106, 0.72)";
     ctx.lineWidth = 3;
     roundRect(ctx, bx, by, bw, bh, 28);
     ctx.stroke();
 
-    ctx.fillStyle = "#f4cf6a";
+    ctx.fillStyle = "#f6cf6a";
     ctx.font = "700 40px 'Cormorant Garamond', serif";
-    ctx.fillText("ПАСПОРТ ЭКЗЕМПЛЯРА 2027", 540, by + 58);
+    ctx.fillText("ПАСПОРТ ЭКЗЕМПЛЯРА 2027", 540, by + 56);
 
     var rows = passportItems();
     ctx.textAlign = "left";
-    var y = by + 120;
+    var y = by + 114;
     rows.forEach(function (row) {
-      ctx.fillStyle = "#f4cf6a";
-      ctx.font = "700 28px Montserrat, sans-serif";
-      ctx.fillText(row.label, bx + 40, y);
+      ctx.fillStyle = "#f6cf6a";
+      ctx.font = "700 27px Montserrat, sans-serif";
+      ctx.fillText(row.label, bx + 38, y);
       ctx.fillStyle = "#fff6e6";
-      ctx.font = "500 28px Montserrat, sans-serif";
-      var lines = wrapText(ctx, row.value, 560);
+      ctx.font = "500 27px Montserrat, sans-serif";
+      var lines = wrapText(ctx, row.value, 580);
       lines.slice(0, 2).forEach(function (ln, i) {
-        ctx.fillText(ln, bx + 280, y + i * 34);
+        ctx.fillText(ln, bx + 280, y + i * 33);
       });
-      y += Math.max(48, lines.slice(0, 2).length * 34 + 16);
+      y += Math.max(46, lines.slice(0, 2).length * 33 + 15);
     });
 
     ctx.textAlign = "center";
     ctx.save();
-    ctx.translate(860, 1040);
-    ctx.rotate(-0.14);
+    ctx.translate(870, 1055);
+    ctx.rotate(-0.12);
     ctx.strokeStyle = "rgba(220, 70, 70, 0.95)";
     ctx.lineWidth = 4;
-    ctx.strokeRect(-150, -36, 300, 72);
-    ctx.fillStyle = "#ffd0d0";
+    ctx.strokeRect(-150, -34, 300, 68);
+    ctx.fillStyle = "#ffd6d6";
     ctx.font = "800 22px Montserrat, sans-serif";
     ctx.fillText(DATA.meta.stamp, 0, 8);
     ctx.restore();
 
-    ctx.fillStyle = "#f4cf6a";
+    ctx.fillStyle = "#f6cf6a";
     ctx.font = "italic 600 36px 'Cormorant Garamond', serif";
-    ctx.fillText(DATA.meta.signature, 540, 1840);
+    ctx.fillText(DATA.meta.signature, 540, 1845);
 
     var blob = await canvasToBlob(canvas);
-    if (blob) openSaveModal(blob, "zastavka-2027.png", "Заставка на телефон");
-  }
-
-  async function renderShareCard() {
-    var pair = state.pair;
-    var canvas = document.createElement("canvas");
-    canvas.width = 1080;
-    canvas.height = 1350;
-    var ctx = canvas.getContext("2d");
-    paintBackground(ctx, 1080, 1350);
-
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#f4cf6a";
-    ctx.font = "700 30px Montserrat, sans-serif";
-    ctx.fillText("БРАЧНОЕ АГЕНТСТВО 2027", 540, 70);
-
-    ctx.fillStyle = "#fff6df";
-    ctx.font = "700 64px 'Cormorant Garamond', serif";
-    ctx.fillText(state.branchId === "sheep" ? "ОВЦА МЕЧТЫ" : "КОЗЕЛ МЕЧТЫ", 540, 145);
-
-    var img = await loadImage(pair.goodImg);
-    var px = 70, py = 180, pw = 520, ph = 520;
-    ctx.save();
-    roundRect(ctx, px, py, pw, ph, 26);
-    ctx.clip();
-    if (img) drawCover(ctx, img, px, py, pw, ph);
-    else drawPlaceholder(ctx, pair, "good", px, py, pw, ph);
-    ctx.restore();
-    drawGoldFrame(ctx, px, py, pw, ph, 26);
-
-    ctx.textAlign = "left";
-    ctx.fillStyle = "#ffe9b0";
-    ctx.font = "700 40px 'Cormorant Garamond', serif";
-    var nameLines = wrapText(ctx, pair.goodName, 400);
-    nameLines.slice(0, 3).forEach(function (ln, i) {
-      ctx.fillText(ln, 620, 250 + i * 46);
-    });
-
-    var rows = passportItems().slice(1);
-    var y = 420;
-    rows.forEach(function (row) {
-      ctx.fillStyle = "#f4cf6a";
-      ctx.font = "700 22px Montserrat, sans-serif";
-      ctx.fillText(row.label, 620, y);
-      ctx.fillStyle = "#fff6e6";
-      ctx.font = "500 22px Montserrat, sans-serif";
-      var lines = wrapText(ctx, row.value, 400);
-      lines.slice(0, 2).forEach(function (ln, i) {
-        ctx.fillText(ln, 620, y + 28 + i * 28);
-      });
-      y += 28 + Math.min(2, lines.length) * 28 + 16;
-    });
-
-    ctx.textAlign = "center";
-    ctx.fillStyle = "rgba(20, 10, 34, 0.7)";
-    roundRect(ctx, 70, 760, 940, 430, 24);
-    ctx.fill();
-    ctx.strokeStyle = "rgba(244, 207, 106, 0.55)";
-    ctx.lineWidth = 2;
-    roundRect(ctx, 70, 760, 940, 430, 24);
-    ctx.stroke();
-
-    ctx.fillStyle = "#fff4dc";
-    ctx.font = "500 32px Montserrat, sans-serif";
-    var comment = pair.goodComment || "";
-    var cl = wrapText(ctx, comment, 860);
-    cl.slice(0, 6).forEach(function (ln, i) {
-      ctx.fillText(ln, 540, 840 + i * 44);
-    });
-
-    ctx.fillStyle = "#f4cf6a";
-    ctx.font = "800 26px Montserrat, sans-serif";
-    ctx.fillText(DATA.meta.stamp, 540, 1140);
-
-    ctx.font = "italic 600 32px 'Cormorant Garamond', serif";
-    ctx.fillText(DATA.meta.signature, 540, 1280);
-
-    var blob = await canvasToBlob(canvas);
-    if (blob) openSaveModal(blob, "kartochka-2027.png", "Карточка для друзей");
+    if (blob) openSaveModal(blob, "ideal-2027.png", "Сохранить фото");
   }
 
   /* ---------- Звезды на фоне ---------- */
@@ -882,7 +865,7 @@
       stars.forEach(function (st) {
         st.a += st.s;
         var alpha = 0.25 + Math.abs(Math.sin(st.a)) * 0.6;
-        ctx.fillStyle = "rgba(244, 220, 160," + alpha + ")";
+        ctx.fillStyle = "rgba(246, 220, 160," + alpha + ")";
         ctx.beginPath();
         ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
         ctx.fill();
@@ -894,7 +877,7 @@
     tick();
   }
 
-  /* ---------- Модалки ---------- */
+  /* ---------- Модалки и события ---------- */
   function closeModal(id) {
     $(id).hidden = true;
   }
@@ -913,6 +896,8 @@
       renderBadCard();
     });
 
+    $("btnConfirmOrder").addEventListener("click", onConfirmSealClick);
+
     var orb = $("orbWrap");
     orb.addEventListener("pointerdown", onOrbPointerDown);
     orb.addEventListener("pointermove", onOrbPointerMove);
@@ -927,18 +912,16 @@
       spawnSpark(rect.left + rect.width / 2, rect.top + rect.height / 2);
     });
 
-    $("btnDownloadWallpaper").addEventListener("click", function () {
+    $("btnSaveFinal").addEventListener("click", function () {
       sfxTap();
-      renderWallpaper();
+      renderFinalPhoto();
     });
-    $("btnDownloadCard").addEventListener("click", function () {
-      sfxTap();
-      renderShareCard();
-    });
+
     $("btnPlayAgain").addEventListener("click", function () {
       sfxTap();
       state.pair = null;
       state.traits = {};
+      state.bonus = "";
       renderTarot();
       showScreen("screenTarot");
     });
