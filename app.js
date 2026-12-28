@@ -375,6 +375,8 @@
       saveBadBtn.textContent = state.branchId === "sheep" ? "Сохранить любимую 💍" : "Сохранить любимого 💍";
     }
     fillPortrait($("badPortraitWrap"), pair, "bad");
+    preloadPhotoBlob(pair.badImg);
+    preloadPhotoBlob(pair.goodImg);
     showScreen("screenBadResult");
   }
 
@@ -724,6 +726,16 @@
   var lastBlobUrl = null;
   var lastFile = null;
 
+  var blobCache = {};
+
+  function preloadPhotoBlob(imgPath) {
+    if (!imgPath || blobCache[imgPath]) return;
+    fetch(assetUrl(imgPath))
+      .then(function (r) { return r.ok ? r.blob() : null; })
+      .then(function (b) { if (b) blobCache[imgPath] = b; })
+      .catch(function () {});
+  }
+
   function openSaveModal(blob, filename, title) {
     if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
     lastBlobUrl = URL.createObjectURL(blob);
@@ -735,25 +747,58 @@
   }
 
   async function saveCleanPhoto(imgPath, filename, title) {
-    try {
-      var res = await fetch(assetUrl(imgPath));
-      if (res.ok) {
-        var blob = await res.blob();
-        openSaveModal(blob, filename, title);
+    var blob = blobCache[imgPath] || null;
+    if (!blob) {
+      try {
+        var res = await fetch(assetUrl(imgPath));
+        if (res.ok) blob = await res.blob();
+      } catch (e) {}
+    }
+    if (!blob) {
+      var img = await loadImage(imgPath);
+      if (!img) return;
+      var canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth || 1080;
+      canvas.height = img.naturalHeight || 1920;
+      var ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      blob = await new Promise(function (resolve) {
+        canvas.toBlob(resolve, "image/jpeg", 0.94);
+      });
+    }
+    if (!blob) return;
+    blobCache[imgPath] = blob;
+
+    var mime = blob.type || "image/jpeg";
+    var file = null;
+    try { file = new File([blob], filename, { type: mime }); } catch (e) {}
+
+    /* Как в «Печеньках»: на iPhone/телефоне в 1 клик открываем системное сохранение прямо в «Фото» */
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file] });
         return;
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
       }
-    } catch (e) {}
-    var img = await loadImage(imgPath);
-    if (!img) return;
-    var canvas = document.createElement("canvas");
-    canvas.width = img.naturalWidth || 1080;
-    canvas.height = img.naturalHeight || 1920;
-    var ctx = canvas.getContext("2d");
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    var cBlob = await new Promise(function (resolve) {
-      canvas.toBlob(resolve, "image/jpeg", 0.94);
-    });
-    if (cBlob) openSaveModal(cBlob, filename, title);
+    }
+
+    /* На компьютере — сразу скачиваем файл в 1 клик */
+    var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (!iOS) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+      return;
+    }
+
+    /* Запасной вариант только для старых браузеров без системного сохранения */
+    openSaveModal(blob, filename, title);
   }
 
   async function renderBadCard() {
