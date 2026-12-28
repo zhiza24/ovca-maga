@@ -1425,3 +1425,39 @@ html, body {
 .tarot-card__back::after {
   display: none !important;
 }
+
+
+/* ===== Все 6 карт светятся одинаково ярко + плавная, заметная тасовка ===== */
+.tarot-card.is-seen,
+.tarot-card.is-seen .tarot-card__back {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+.tarot-card {
+  transition: transform 0.65s cubic-bezier(0.22, 0.9, 0.3, 1), opacity 0.35s ease;
+}
+
+.tarot-card.is-stack.is-shuffle-a {
+  transform: translate(calc(var(--stack-x, 0%) - 34%), calc(var(--stack-y, 0%) - 6%)) rotate(-11deg) scale(0.95);
+  transition: transform 0.28s ease-in-out;
+}
+
+.tarot-card.is-stack.is-shuffle-b {
+  transform: translate(calc(var(--stack-x, 0%) + 34%), calc(var(--stack-y, 0%) + 6%)) rotate(11deg) scale(0.95);
+  transition: transform 0.28s ease-in-out;
+}
+
+@keyframes tarotCardGlow {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(255, 206, 102, 0.42), 0 0 28px rgba(176, 110, 255, 0.24), 0 10px 20px rgba(0, 0, 0, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(255, 218, 128, 0.68), 0 0 38px rgba(188, 124, 255, 0.38), 0 10px 20px rgba(0, 0, 0, 0.55);
+  }
+}
+
+.tarot-card__back {
+  box-shadow: 0 0 18px rgba(255, 210, 110, 0.52), 0 10px 20px rgba(0, 0, 0, 0.55) !important;
+  animation: tarotCardGlow 3.2s ease-in-out infinite;
+}

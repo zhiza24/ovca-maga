@@ -353,7 +353,7 @@
       btn.style.setProperty("--stack-x", dx + "%");
       btn.style.setProperty("--stack-y", dy + "%");
       btn.style.setProperty("--stack-rot", rot + "deg");
-      btn.style.setProperty("--deal-delay", (i * 75) + "ms");
+      btn.style.setProperty("--deal-delay", (i * 110) + "ms");
       btn.innerHTML =
         '<div class="tarot-card__inner">' +
           '<div class="tarot-card__face tarot-card__back"></div>' +
@@ -364,27 +364,39 @@
       cards.push(btn);
     }
 
-    /* Анимация тасовки (сдвиг влево-вправо) и раздачи по местам */
+    /* Анимация двойной тасовки (два заметных сдвига колоды) и веерной раскладки */
     setTimeout(function () {
+      sfxFlip();
       cards.forEach(function (c, idx) {
         c.classList.add(idx % 2 === 0 ? "is-shuffle-a" : "is-shuffle-b");
       });
-    }, 90);
+    }, 180);
     setTimeout(function () {
       cards.forEach(function (c) {
         c.classList.remove("is-shuffle-a", "is-shuffle-b");
       });
-    }, 320);
+    }, 520);
+    setTimeout(function () {
+      sfxFlip();
+      cards.forEach(function (c, idx) {
+        c.classList.add(idx % 2 === 0 ? "is-shuffle-b" : "is-shuffle-a");
+      });
+    }, 760);
+    setTimeout(function () {
+      cards.forEach(function (c) {
+        c.classList.remove("is-shuffle-a", "is-shuffle-b");
+      });
+    }, 1080);
     setTimeout(function () {
       sfxFlip();
       cards.forEach(function (c) {
         c.classList.remove("is-stack");
         c.classList.add("is-dealt");
       });
-    }, 480);
+    }, 1260);
     setTimeout(function () {
       tarotLocked = false;
-    }, 1020);
+    }, 2050);
   }
 
   function onTarotClick(ev) {
