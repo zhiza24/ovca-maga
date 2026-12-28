@@ -1328,3 +1328,39 @@ html, body {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.72);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
+
+
+.hero-photo-card--bad {
+  position: relative;
+}
+
+.portrait-tagline--above-btn {
+  padding-bottom: 62px;
+}
+
+.photo-save-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 4;
+  max-width: calc(100% - 24px);
+  white-space: nowrap;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 2px solid #fff3c4;
+  background: linear-gradient(180deg, #fce28b 0%, #e5b23c 55%, #c58a1c 100%);
+  color: #241204;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.65), 0 0 18px rgba(246, 207, 106, 0.45);
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.photo-save-btn:active {
+  transform: translateX(-50%) scale(0.96);
+  filter: brightness(0.96);
+}
