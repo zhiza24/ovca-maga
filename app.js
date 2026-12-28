@@ -248,15 +248,21 @@
     $("introSubtitle").textContent = DATA.meta.subtitle;
     $("btnChooseGoat").querySelector(".btn-gold__text").textContent = DATA.branches.goat.buttonLabel;
     $("btnChooseSheep").querySelector(".btn-gold__text").textContent = DATA.branches.sheep.buttonLabel;
-    $("introWitchImg").src = assetUrl(DATA.assets.witchFull);
-    $("confirmWitchEyes").src = assetUrl(DATA.assets.witchEyes);
-    /* Подгружаем видео и постер заранее, чтобы на телефоне стартовало сразу */
-    var video = $("introVideo");
-    video.poster = DATA.assets.introPoster;
-    if (!video.getAttribute("src")) {
-      video.src = DATA.assets.introVideo + "?v=2";
+    var witchImg = $("introWitchImg");
+    if (!witchImg.getAttribute("src")) {
+      witchImg.src = DATA.assets.witchFull;
     }
-    try { video.load(); } catch (e) {}
+    witchImg.onerror = function () {
+      if (!witchImg.dataset.retried) {
+        witchImg.dataset.retried = "1";
+        witchImg.src = assetUrl(DATA.assets.witchFull);
+      }
+    };
+    $("confirmWitchEyes").src = DATA.assets.witchEyes;
+    var video = $("introVideo");
+    if (!video.getAttribute("src")) {
+      video.src = DATA.assets.introVideo + "?v=3";
+    }
   }
 
   function startBranch(id) {
