@@ -1314,3 +1314,17 @@ html, body {
   .witch-speech { font-size: 14px; padding: 10px 12px; }
   .seal-confirm-btn { width: 122px; height: 122px; }
 }
+
+
+#videoCaption.witch-bubble {
+  padding: 14px 16px;
+  background: rgba(14, 7, 24, 0.88);
+  border: 1.5px solid rgba(246, 207, 106, 0.62);
+  color: #fffaf0;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.38;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.72);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
