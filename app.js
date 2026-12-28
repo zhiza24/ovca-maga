@@ -957,11 +957,9 @@
     void st.offsetWidth;
     st.classList.add("is-slam");
     sfxStamp();
-    $("fpWitch").textContent = DATA.passport.afterLine;
-    $("fpWitch").hidden = false;
     fp.done = true;
-    $("btnPassportNextText").textContent = "Расклад: что было, что будет \u2728";
-    setTimeout(function () { $("fpWitch").scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 300);
+    $("btnPassportNextText").textContent = "Дальше \u203a";
+    setTimeout(function () { st.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 300);
   }
 
   /* ---------- Canvas: сохранение фото ---------- */
