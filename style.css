@@ -1904,3 +1904,5 @@ html, body {
 #screenFinal .hero-photo-card--good { max-height: 50vh; aspect-ratio: auto; }
 #screenFinal .hero-photo-card--good .hero-photo-frame, #screenFinal .hero-photo-card--good .hero-photo-frame img { height: 50vh; width: 100%; object-fit: cover; object-position: center 25%; }
 #screenFinal .final-witch-short { margin: 10px 0 6px; }
+
+.final-save-under { margin: 10px 0 2px; }

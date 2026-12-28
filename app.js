@@ -916,13 +916,13 @@
     });
   }
 
-  var FP_KEYS = ["Титул", "Характер", "Суперспособность", "Слабое место", "Предсказание"];
+  var FP_KEYS = ["Чем взял", "Побочный эффект для тебя", "Твоя роль рядом", "Предсказание тебе"];
   var fp = { rows: [], i: 0, done: false };
 
   function openPassport() {
     var P = DATA.passport, pair = state.pair;
     $("fpTitle").textContent = P.title;
-    $("fpSub").textContent = P.subtitle;
+    $("fpSub").textContent = state.branchId === "sheep" ? "НА КОГО ТЫ ПОПАЛСЯ И ЧТО ТЕПЕРЬ БУДЕТ" : "НА КОГО ТЫ ПОПАЛАСЬ И ЧТО ТЕПЕРЬ БУДЕТ";
     $("fpName").textContent = pair.goodName;
     $("fpStampTitle").textContent = P.stampTitle;
     $("fpStampSub").textContent = P.stampSub;
@@ -940,7 +940,8 @@
   function passportNext() {
     if (fp.done) { sfxTap(); openSpreadIntro(); return; }
     if (fp.i < fp.rows.length) {
-      var r = fp.rows[fp.i++];
+      var r = fp.rows[fp.i++].slice();
+      if (r[0] === "Чем взял") r[0] = state.branchId === "sheep" ? "Чем она тебя взяла" : "Чем он тебя взял";
       var w = document.createElement("div");
       w.className = "fp-row";
       w.innerHTML = "<dt>" + escapeHtml(r[0]) + "</dt><dd>" + escapeHtml(r[1]) + "</dd>";
