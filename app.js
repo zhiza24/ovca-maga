@@ -319,31 +319,72 @@
 
   function renderTarot() {
     var b = branch();
-    tarotLocked = false;
+    tarotLocked = true;
     $("tarotTitle").textContent = b.tarotTitle;
     $("tarotSub").textContent = b.tarotSub;
     $("tarotHint").textContent = b.tarotHint;
     var grid = $("tarotGrid");
     grid.innerHTML = "";
     var seen = readSeen();
+
+    /* Настоящее перемешивание колоды при каждом заходе */
+    var order = [1, 2, 3, 4, 5, 6];
+    for (var k = order.length - 1; k > 0; k--) {
+      var r = Math.floor(Math.random() * (k + 1));
+      var tmp = order[k];
+      order[k] = order[r];
+      order[r] = tmp;
+    }
+
+    var cards = [];
     for (var i = 0; i < 6; i++) {
-      var num = i + 1;
+      var num = order[i];
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "tarot-card" + (seen.indexOf(num) >= 0 ? " is-seen" : "");
+      btn.className = "tarot-card is-stack" + (seen.indexOf(num) >= 0 ? " is-seen" : "");
       btn.setAttribute("data-pair", String(num));
-      btn.setAttribute("aria-label", "Карта №" + num);
+      btn.setAttribute("aria-label", "Карта Таро");
+      /* Смещение к центру стопки: колонки 0,1,2 и ряды 0,1 */
+      var col = i % 3;
+      var row = Math.floor(i / 3);
+      var dx = (1 - col) * 108;
+      var dy = (row === 0 ? 54 : -54);
+      var rot = (i - 2.5) * 3.5;
+      btn.style.setProperty("--stack-x", dx + "%");
+      btn.style.setProperty("--stack-y", dy + "%");
+      btn.style.setProperty("--stack-rot", rot + "deg");
+      btn.style.setProperty("--deal-delay", (i * 75) + "ms");
       btn.innerHTML =
         '<div class="tarot-card__inner">' +
-          '<div class="tarot-card__face tarot-card__back">' +
-            '<div class="tarot-ornament">✦</div>' +
-            '<span class="tarot-num">№' + num + '</span>' +
-          '</div>' +
+          '<div class="tarot-card__face tarot-card__back"></div>' +
           '<div class="tarot-card__face tarot-card__front"></div>' +
         "</div>";
       btn.addEventListener("click", onTarotClick);
       grid.appendChild(btn);
+      cards.push(btn);
     }
+
+    /* Анимация тасовки (сдвиг влево-вправо) и раздачи по местам */
+    setTimeout(function () {
+      cards.forEach(function (c, idx) {
+        c.classList.add(idx % 2 === 0 ? "is-shuffle-a" : "is-shuffle-b");
+      });
+    }, 90);
+    setTimeout(function () {
+      cards.forEach(function (c) {
+        c.classList.remove("is-shuffle-a", "is-shuffle-b");
+      });
+    }, 320);
+    setTimeout(function () {
+      sfxFlip();
+      cards.forEach(function (c) {
+        c.classList.remove("is-stack");
+        c.classList.add("is-dealt");
+      });
+    }, 480);
+    setTimeout(function () {
+      tarotLocked = false;
+    }, 1020);
   }
 
   function onTarotClick(ev) {

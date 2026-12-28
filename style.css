@@ -1364,3 +1364,64 @@ html, body {
   transform: translateX(-50%) scale(0.96);
   filter: brightness(0.96);
 }
+
+
+/* ===== Кастомная рубашка Таро, компактная сетка с воздухом и анимация тасовки ===== */
+.tarot-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 344px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, auto);
+  align-content: center;
+  justify-items: center;
+  gap: 14px 12px;
+  padding: 6px 14px;
+  perspective: 1000px;
+}
+
+.tarot-card {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  max-height: 29vh;
+  transition: transform 0.52s cubic-bezier(0.22, 0.9, 0.3, 1), opacity 0.35s ease;
+  will-change: transform;
+}
+
+.tarot-card.is-stack {
+  transform: translate(var(--stack-x, 0%), var(--stack-y, 0%)) rotate(var(--stack-rot, 0deg)) scale(0.92);
+  transition-delay: 0ms;
+}
+
+.tarot-card.is-stack.is-shuffle-a {
+  transform: translate(calc(var(--stack-x, 0%) - 24%), calc(var(--stack-y, 0%) - 5%)) rotate(-9deg) scale(0.94);
+  transition: transform 0.2s ease-in-out;
+}
+
+.tarot-card.is-stack.is-shuffle-b {
+  transform: translate(calc(var(--stack-x, 0%) + 24%), calc(var(--stack-y, 0%) + 5%)) rotate(9deg) scale(0.94);
+  transition: transform 0.2s ease-in-out;
+}
+
+.tarot-card.is-dealt {
+  transform: translate(0, 0) rotate(0deg) scale(1);
+  transition-delay: var(--deal-delay, 0ms);
+}
+
+.tarot-card__face {
+  border-radius: 12px;
+}
+
+.tarot-card__back {
+  background: #140922 url("img/tarot_back.webp") center / cover no-repeat !important;
+  border: none !important;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55) !important;
+}
+
+.tarot-card__back::before,
+.tarot-card__back::after {
+  display: none !important;
+}
