@@ -209,38 +209,48 @@
         <div class="screen-head screen-head--compact">
           <div class="eyebrow" id="finalEyebrow">КОЛЛЕКЦИЯ 2027 • ЭКЗЕМПЛЯР МЕЧТЫ</div>
           <h2 class="screen-title" id="finalCharName"></h2>
-          <p class="char-motto char-motto--final" id="finalCharMotto"></p>
+          
         </div>
 
         <div class="hero-photo-card hero-photo-card--good">
           <div class="hero-photo-frame" id="finalPortraitWrap"></div>
         </div>
 
-        <div class="witch-speech" id="finalWitchComment"></div>
+        <div class="witch-speech final-witch-short" id="finalWitchComment"></div>
 
-        <div class="passport-box fate-passport" id="fatePassport">
-          <div class="passport-title" id="fpTitle"></div>
-          <div class="fp-sub" id="fpSub"></div>
-          <dl class="passport-rows" id="fpRows"></dl>
-          <div class="fp-stamp">
-            <div class="fp-stamp__title" id="fpStampTitle"></div>
-            <div class="fp-stamp__sub" id="fpStampSub"></div>
-          </div>
-          <div class="passport-note" id="fpStampNote"></div>
-          <div class="witch-speech fp-witch" id="fpWitch"></div>
-        </div>
+        <div class="final-motto-big" id="finalMottoBig"></div>
 
         <div class="action-stack action-stack--final">
           <button class="btn-gold btn-gold--wide" id="btnSaveFinal" type="button">
             <span class="btn-gold__shine" aria-hidden="true"></span>
             <span class="btn-gold__text">Сохранить фото</span>
           </button>
-          <button class="btn-gold btn-gold--wide" id="btnGoSpread" type="button">
+          <button class="btn-gold btn-gold--wide" id="btnGoPassport" type="button">
             <span class="btn-gold__shine" aria-hidden="true"></span>
-            <span class="btn-gold__text">Расклад «Козырь судьбы» &#10024;</span>
+            <span class="btn-gold__text">Смотреть паспорт судьбы &#8250;</span>
           </button>
-          <button class="btn-velvet btn-gold--wide" id="btnPlayAgain" type="button">
-            Собрать еще раз
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 7.5: Паспорт судьбы, строки открываются по одной -->
+    <section class="screen" id="screenPassport" aria-label="Паспорт судьбы">
+      <div class="hero-scroll" id="passportScroll">
+        <div class="passport-box fate-passport">
+          <div class="fp-title" id="fpTitle"></div>
+          <div class="fp-sub" id="fpSub"></div>
+          <div class="fp-name" id="fpName"></div>
+          <dl class="fp-rows" id="fpRows"></dl>
+          <div class="fp-stamp" id="fpStamp" hidden>
+            <div class="fp-stamp__title" id="fpStampTitle"></div>
+            <div class="fp-stamp__sub" id="fpStampSub"></div>
+          </div>
+        </div>
+        <div class="witch-speech fp-witch" id="fpWitch" hidden></div>
+        <div class="action-stack action-stack--final">
+          <button class="btn-gold btn-gold--wide" id="btnPassportNext" type="button">
+            <span class="btn-gold__shine" aria-hidden="true"></span>
+            <span class="btn-gold__text" id="btnPassportNextText">Открыть строку &#8250;</span>
           </button>
         </div>
       </div>
@@ -250,8 +260,8 @@
     <section class="screen" id="screenSpread" aria-label="Расклад Козырь судьбы">
       <div class="hero-scroll" id="spreadScroll">
         <div class="screen-head screen-head--compact">
-          <div class="eyebrow">РАСКЛАД • ПЯТЬ КАРТ</div>
-          <h2 class="screen-title">Козырь судьбы</h2>
+          <div class="eyebrow">ИЗВЕСТНЫЙ РАСКЛАД • ПЯТЬ КАРТ</div>
+          <h2 class="screen-title kz-title">Что было, что будет, чем сердце успокоится</h2>
           <p class="screen-sub" id="spreadTagline"></p>
         </div>
         <div class="witch-speech kz-speech" id="spreadWitch"></div>
@@ -263,11 +273,7 @@
         <div class="kz-reading" id="spreadReading" hidden></div>
         <div class="action-stack action-stack--final" id="spreadActions" hidden>
           <div class="witch-speech kz-final" id="spreadFinal"></div>
-          <button class="btn-gold btn-gold--wide" id="btnSpreadAgain" type="button">
-            <span class="btn-gold__shine" aria-hidden="true"></span>
-            <span class="btn-gold__text">Разложить заново</span>
-          </button>
-          <button class="btn-velvet btn-gold--wide" id="btnSpreadHome" type="button">В начало</button>
+          <div class="kz-the-end">СУДЬБА СКАЗАЛА СВОЕ СЛОВО</div>
         </div>
       </div>
     </section>

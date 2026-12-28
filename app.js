@@ -114,10 +114,19 @@
     "screenConfirm",
     "screenOrb",
     "screenFinal",
+    "screenPassport",
     "screenSpread"
   ];
 
+  var FATE_KEY = "ovca_fate_2027";
+  function loadFate() {
+    try { return JSON.parse(localStorage.getItem(FATE_KEY) || "null"); } catch (e) { return null; }
+  }
+  function saveFate() {
+    try { localStorage.setItem(FATE_KEY, JSON.stringify({ b: state.branchId, p: state.pair.id })); } catch (e) {}
+  }
   function showScreen(id) {
+    if (state.fateLocked && ["screenIntro", "screenTarot", "screenBadResult", "screenTraits", "screenConfirm", "screenOrb"].indexOf(id) >= 0) id = "screenFinal";
     SCREENS.forEach(function (sid) {
       var el = $(sid);
       if (!el) return;
@@ -682,16 +691,23 @@
     return arr[Math.floor(Math.random() * arr.length)];
   }
 
+  function shortLine(t) {
+    var s = String(t || "").replace(/^«|»$/g, "");
+    var m = s.match(/^[^.!?…]+[.!?…]+/);
+    return "«" + (m ? m[0].trim() : s) + "»";
+  }
+
   function showFinal() {
     var b = branch();
     var pair = state.pair;
     if (!state.bonus) state.bonus = pickRandom(b.bonusQuirks);
     if ($("finalEyebrow")) $("finalEyebrow").textContent = b.finalEyebrow;
     if ($("finalCharName")) $("finalCharName").textContent = pair.goodName;
-    if ($("finalCharMotto")) $("finalCharMotto").textContent = pair.goodMotto || "";
-    if ($("finalWitchComment")) $("finalWitchComment").textContent = pair.goodComment || pickRandom(b.finalComments);
+    if ($("finalWitchComment")) $("finalWitchComment").textContent = shortLine(pair.goodComment || pickRandom(b.finalComments));
+    if ($("finalMottoBig")) $("finalMottoBig").textContent = pair.goodMotto || "";
+    state.fateLocked = true;
+    saveFate();
     if ($("passportSign")) $("passportSign").textContent = DATA.meta.signature;
-    renderFatePassport(pair);
     if ($("finalPortraitWrap")) fillPortrait($("finalPortraitWrap"), pair, "good");
     var saveBtnText = $("btnSaveFinal") && $("btnSaveFinal").querySelector(".btn-gold__text");
     if (saveBtnText) saveBtnText.textContent = state.branchId === "sheep" ? "Сохранить фото любимой" : "Сохранить фото любимого";
@@ -711,7 +727,7 @@
     state.videoMode = "spread";
     var cap = $("videoCaption");
     cap.classList.add("kz-caption");
-    cap.innerHTML = kzParas(KZ.intro);
+    cap.innerHTML = kzParas([KZ.introShort || KZ.intro[0]]);
     cap.scrollTop = 0;
     $("btnSkipVideo").querySelector(".btn-gold__text").textContent = "Разложить карты \u203a";
     showScreen("screenVideo");
@@ -900,22 +916,51 @@
     });
   }
 
-  function renderFatePassport(pair) {
-    var P = DATA.passport, box = $("fpRows");
-    if (!P || !box) return;
+  var FP_KEYS = ["Титул", "Характер", "Суперспособность", "Слабое место", "Предсказание"];
+  var fp = { rows: [], i: 0, done: false };
+
+  function openPassport() {
+    var P = DATA.passport, pair = state.pair;
     $("fpTitle").textContent = P.title;
     $("fpSub").textContent = P.subtitle;
+    $("fpName").textContent = pair.goodName;
     $("fpStampTitle").textContent = P.stampTitle;
     $("fpStampSub").textContent = P.stampSub;
-    $("fpStampNote").textContent = P.stampNote;
-    $("fpWitch").textContent = P.afterLine;
-    box.innerHTML = "";
-    (pair.passport || []).concat(P.common).forEach(function (r) {
+    $("fpStamp").hidden = true;
+    $("fpStamp").classList.remove("is-slam");
+    $("fpWitch").hidden = true;
+    $("fpRows").innerHTML = "";
+    fp.rows = (pair.passport || []).filter(function (r) { return FP_KEYS.indexOf(r[0]) >= 0; });
+    fp.i = 0; fp.done = false;
+    $("btnPassportNextText").textContent = "Открыть строку \u203a";
+    showScreen("screenPassport");
+    setTimeout(passportNext, 350);
+  }
+
+  function passportNext() {
+    if (fp.done) { sfxTap(); openSpreadIntro(); return; }
+    if (fp.i < fp.rows.length) {
+      var r = fp.rows[fp.i++];
       var w = document.createElement("div");
-      w.className = "passport-row";
+      w.className = "fp-row";
       w.innerHTML = "<dt>" + escapeHtml(r[0]) + "</dt><dd>" + escapeHtml(r[1]) + "</dd>";
-      box.appendChild(w);
-    });
+      $("fpRows").appendChild(w);
+      sfxFlip();
+      var sc = $("passportScroll");
+      setTimeout(function () { w.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 60);
+      if (fp.i === fp.rows.length) $("btnPassportNextText").textContent = "Поставить печать \u203a";
+      return;
+    }
+    var st = $("fpStamp");
+    st.hidden = false;
+    void st.offsetWidth;
+    st.classList.add("is-slam");
+    sfxStamp();
+    $("fpWitch").textContent = DATA.passport.afterLine;
+    $("fpWitch").hidden = false;
+    fp.done = true;
+    $("btnPassportNextText").textContent = "Расклад: что было, что будет \u2728";
+    setTimeout(function () { $("fpWitch").scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 300);
   }
 
   /* ---------- Canvas: сохранение фото ---------- */
@@ -1261,9 +1306,8 @@
     $("btnSkipVideo").addEventListener("click", function () {
       if (state.videoMode === "spread") startSpread(); else goToTarot();
     });
-    $("btnGoSpread").addEventListener("click", function () { sfxTap(); openSpreadIntro(); });
-    $("btnSpreadAgain").addEventListener("click", function () { sfxTap(); startSpread(); });
-    $("btnSpreadHome").addEventListener("click", function () { sfxTap(); showScreen("screenIntro"); });
+    $("btnGoPassport").addEventListener("click", function () { sfxTap(); openPassport(); });
+    $("btnPassportNext").addEventListener("click", function () { passportNext(); });
     $("introVideo").addEventListener("playing", function () {
       $("introVideo").classList.add("is-visible");
     });
@@ -1297,19 +1341,10 @@
     });
 
     $("btnSaveFinal").addEventListener("click", function () {
-      if (DATA.passport && $("fpWitch")) $("fpWitch").textContent = DATA.passport.saveLine;
       sfxTap();
       renderFinalPhoto();
     });
 
-    $("btnPlayAgain").addEventListener("click", function () {
-      sfxTap();
-      state.pair = null;
-      state.traits = {};
-      state.bonus = "";
-      renderTarot();
-      showScreen("screenTarot");
-    });
 
     $("btnSound").addEventListener("click", function () {
       state.soundOn = !state.soundOn;
@@ -1341,6 +1376,14 @@
     syncSoundUi();
     bind();
     startStars();
+    if (/[?&]reset=1/.test(location.search)) { try { localStorage.removeItem(FATE_KEY); } catch (e) {} }
+    var f = loadFate();
+    if (f && DATA.branches[f.b]) {
+      state.branchId = f.b;
+      state.pair = findPair(f.p);
+      showFinal();
+      return;
+    }
     showScreen("screenIntro");
   }
 
