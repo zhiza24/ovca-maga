@@ -421,11 +421,9 @@
   function showBadResult() {
     var pair = state.pair;
     $("badCharName").textContent = pair.badName;
-    $("badCharTitle").textContent = pair.badTitle;
-    $("badWitchComment").textContent = pair.badComment;
     var saveBadBtn = $("btnSaveBad");
     if (saveBadBtn) {
-      saveBadBtn.textContent = state.branchId === "sheep" ? "Сохранить любимую 💍" : "Сохранить любимого 💍";
+      saveBadBtn.textContent = state.branchId === "sheep" ? "СОХРАНИ ЛЮБИМУЮ 💍" : "СОХРАНИ ЛЮБИМОГО 💍";
     }
     fillPortrait($("badPortraitWrap"), pair, "bad");
     preloadPhotoBlob(pair.badImg);

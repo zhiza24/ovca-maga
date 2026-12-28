@@ -107,21 +107,18 @@
       </div>
     </section>
 
-    <!-- ЭКРАН 4: Предварительный результат "До" (крупное фото на весь экран + прокрутка) -->
+    <!-- ЭКРАН 4: Предварительный результат "До" (портрет сверху, подпись ниже, без лишних описаний) -->
     <section class="screen" id="screenBadResult" aria-label="Кого выдала судьба">
       <div class="hero-scroll">
-        <div class="screen-head screen-head--compact">
+        <div class="hero-photo-card hero-photo-card--bad" id="badCardBox">
+          <div class="hero-photo-frame" id="badPortraitWrap"></div>
+          <button class="photo-save-btn" id="btnSaveBad" type="button">СОХРАНИ ЛЮБИМОГО &#128141;</button>
+        </div>
+
+        <div class="screen-head screen-head--compact screen-head--below-photo">
           <div class="stamp-pill" id="badStamp">ВЕРСИЯ СУДЬБЫ • ДО МАГИИ</div>
           <h2 class="screen-title" id="badCharName"></h2>
         </div>
-
-        <div class="hero-photo-card hero-photo-card--bad" id="badCardBox">
-          <div class="hero-photo-frame" id="badPortraitWrap"></div>
-          <div class="portrait-tagline portrait-tagline--above-btn" id="badCharTitle"></div>
-          <button class="photo-save-btn" id="btnSaveBad" type="button">Сохранить любимого &#128141;</button>
-        </div>
-
-        <div class="witch-speech" id="badWitchComment"></div>
 
         <div class="action-stack">
           <button class="btn-gold btn-gold--wide" id="btnStartTraits" type="button">

@@ -1461,3 +1461,20 @@ html, body {
   box-shadow: 0 0 18px rgba(255, 210, 110, 0.52), 0 10px 20px rgba(0, 0, 0, 0.55) !important;
   animation: tarotCardGlow 3.2s ease-in-out infinite;
 }
+
+
+/* ===== Экран 4: портрет сверху, подпись снизу, четкая золотая кнопка КАПСОМ ===== */
+.screen-head--below-photo {
+  margin-top: 2px;
+  margin-bottom: 4px;
+}
+
+.photo-save-btn {
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  font-weight: 800 !important;
+  font-size: 14px !important;
+  padding: 12px 22px !important;
+  border: 1.5px solid rgba(255, 245, 210, 0.85) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 18px rgba(255, 206, 98, 0.55) !important;
+}
