@@ -224,19 +224,13 @@
     try { localStorage.setItem(seenKey(), JSON.stringify(arr)); } catch (e) {}
   }
 
-  function pickPairIndex() {
-    var pairs = branch().pairs;
-    var ids = pairs.map(function (p) { return p.id; });
-    var seen = readSeen().filter(function (id) { return ids.indexOf(id) >= 0; });
-    var pool = ids.filter(function (id) { return seen.indexOf(id) < 0; });
-    if (!pool.length) {
-      seen = [];
-      pool = ids.slice();
-    }
-    var chosen = pool[Math.floor(Math.random() * pool.length)];
-    seen.push(chosen);
+  /* Карта №N открывает пару №N. Уже открытые карты помечаются, чтобы компания не повторялась. */
+  function markSeen(id) {
+    var seen = readSeen();
+    if (seen.indexOf(id) < 0) seen.push(id);
+    var ids = branch().pairs.map(function (p) { return p.id; });
+    if (ids.every(function (x) { return seen.indexOf(x) >= 0; })) seen = [id];
     writeSeen(seen);
-    return chosen;
   }
 
   function findPair(id) {
@@ -256,7 +250,6 @@
     $("btnChooseSheep").querySelector(".btn-gold__text").textContent = DATA.branches.sheep.buttonLabel;
     $("introWitchImg").src = assetUrl(DATA.assets.witchFull);
     $("confirmWitchEyes").src = assetUrl(DATA.assets.witchEyes);
-    $("finalWitchEyes").src = assetUrl(DATA.assets.witchEyes);
     /* Подгружаем видео и постер заранее, чтобы не было черной вспышки на 2-м экране */
     var video = $("introVideo");
     video.poster = assetUrl(DATA.assets.introPoster);
@@ -284,6 +277,7 @@
     video.setAttribute("playsinline", "");
     video.setAttribute("webkit-playsinline", "");
     video.muted = !state.soundOn;
+    video.classList.remove("is-visible");
     try { video.currentTime = 0; } catch (e) {}
     var p = video.play();
     if (p && p.catch) {
@@ -312,14 +306,20 @@
     $("tarotHint").textContent = b.tarotHint;
     var grid = $("tarotGrid");
     grid.innerHTML = "";
+    var seen = readSeen();
     for (var i = 0; i < 6; i++) {
+      var num = i + 1;
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "tarot-card";
-      btn.setAttribute("aria-label", "Карта " + (i + 1));
+      btn.className = "tarot-card" + (seen.indexOf(num) >= 0 ? " is-seen" : "");
+      btn.setAttribute("data-pair", String(num));
+      btn.setAttribute("aria-label", "Карта №" + num);
       btn.innerHTML =
         '<div class="tarot-card__inner">' +
-          '<div class="tarot-card__face tarot-card__back"><div class="tarot-ornament">✦</div></div>' +
+          '<div class="tarot-card__face tarot-card__back">' +
+            '<div class="tarot-ornament">✦</div>' +
+            '<span class="tarot-num">№' + num + '</span>' +
+          '</div>' +
           '<div class="tarot-card__face tarot-card__front"></div>' +
         "</div>";
       btn.addEventListener("click", onTarotClick);
@@ -331,7 +331,8 @@
     if (tarotLocked) return;
     tarotLocked = true;
     var card = ev.currentTarget;
-    var pairId = pickPairIndex();
+    var pairId = parseInt(card.getAttribute("data-pair"), 10) || 1;
+    markSeen(pairId);
     state.pair = findPair(pairId);
     sfxFlip();
 
@@ -886,6 +887,9 @@
     $("btnChooseGoat").addEventListener("click", function () { startBranch("goat"); });
     $("btnChooseSheep").addEventListener("click", function () { startBranch("sheep"); });
     $("btnSkipVideo").addEventListener("click", goToTarot);
+    $("introVideo").addEventListener("playing", function () {
+      $("introVideo").classList.add("is-visible");
+    });
     $("introVideo").addEventListener("ended", function () {
       if ($("screenVideo").classList.contains("screen--active")) goToTarot();
     });
