@@ -325,7 +325,7 @@
     var b = branch();
     tarotLocked = true;
     $("tarotTitle").textContent = b.tarotTitle;
-    $("tarotSub").textContent = b.tarotSub;
+    $("tarotSub").textContent = (DATA.welcomeLines && DATA.welcomeLines.length) ? pickRandom(DATA.welcomeLines) : b.tarotSub;
     $("tarotHint").textContent = b.tarotHint;
     var grid = $("tarotGrid");
     grid.innerHTML = "";
@@ -425,6 +425,7 @@
   function showBadResult() {
     var pair = state.pair;
     $("badCharName").textContent = pair.badName;
+    if ($("badCharMotto")) $("badCharMotto").textContent = pair.badMotto || "";
     var saveBadText = $("btnSaveBadText");
     if (saveBadText) {
       saveBadText.textContent = state.branchId === "sheep" ? "СОХРАНИ ЛЮБИМУЮ ДО МАГИИ 💍" : "СОХРАНИ ЛЮБИМОГО ДО МАГИИ 💍";
@@ -565,7 +566,9 @@
     }
     var lines = DATA.orb.lines;
     var idx = Math.min(lines.length - 1, Math.floor((p / 100) * lines.length));
-    $("orbWitchLine").textContent = lines[idx];
+    var ln = lines[idx];
+    if (state.branchId === "sheep") ln = ln.replace("обычного козла", "обычной овцы");
+    $("orbWitchLine").textContent = ln;
   }
 
   function addOrbProgress(amount) {
@@ -685,6 +688,7 @@
     if (!state.bonus) state.bonus = pickRandom(b.bonusQuirks);
     if ($("finalEyebrow")) $("finalEyebrow").textContent = b.finalEyebrow;
     if ($("finalCharName")) $("finalCharName").textContent = pair.goodName;
+    if ($("finalCharMotto")) $("finalCharMotto").textContent = pair.goodMotto || "";
     if ($("finalWitchComment")) $("finalWitchComment").textContent = pair.goodComment || pickRandom(b.finalComments);
     if ($("passportSign")) $("passportSign").textContent = DATA.meta.signature;
     if ($("finalPortraitWrap")) fillPortrait($("finalPortraitWrap"), pair, "good");
