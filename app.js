@@ -423,7 +423,7 @@
     $("badCharName").textContent = pair.badName;
     var saveBadBtn = $("btnSaveBad");
     if (saveBadBtn) {
-      saveBadBtn.textContent = state.branchId === "sheep" ? "СОХРАНИ ЛЮБИМУЮ 💍" : "СОХРАНИ ЛЮБИМОГО 💍";
+      saveBadBtn.textContent = state.branchId === "sheep" ? "СОХРАНИ ЛЮБИМУЮ ДО МАГИИ 💍" : "СОХРАНИ ЛЮБИМОГО ДО МАГИИ 💍";
     }
     fillPortrait($("badPortraitWrap"), pair, "bad");
     preloadPhotoBlob(pair.badImg);
