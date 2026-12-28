@@ -107,22 +107,24 @@
       </div>
     </section>
 
-    <!-- ЭКРАН 4: Предварительный результат "До" (имя и кнопка прямо в нижнем градиенте на фото) -->
+    <!-- ЭКРАН 4: Предварительный результат "До" (плакатный кадр + две одинаковые золотые кнопки сразу на экране) -->
     <section class="screen" id="screenBadResult" aria-label="Кого выдала судьба">
-      <div class="hero-scroll">
-        <div class="hero-photo-card hero-photo-card--bad" id="badCardBox">
+      <div class="bad-poster-stage">
+        <div class="hero-photo-card hero-photo-card--bad hero-photo-card--poster" id="badCardBox">
           <div class="hero-photo-frame" id="badPortraitWrap"></div>
           <div class="bad-photo-overlay">
             <h2 class="bad-photo-name" id="badCharName"></h2>
-            <button class="photo-save-btn photo-save-btn--inline" id="btnSaveBad" type="button">СОХРАНИ ЛЮБИМОГО ДО МАГИИ &#128141;</button>
+            <div class="bad-photo-actions">
+              <button class="btn-gold btn-gold--wide bad-action-btn" id="btnSaveBad" type="button">
+                <span class="btn-gold__shine" aria-hidden="true"></span>
+                <span class="btn-gold__text" id="btnSaveBadText">СОХРАНИ ЛЮБИМОГО ДО МАГИИ &#128141;</span>
+              </button>
+              <button class="btn-gold btn-gold--wide bad-action-btn" id="btnStartTraits" type="button">
+                <span class="btn-gold__shine" aria-hidden="true"></span>
+                <span class="btn-gold__text">НАФИЯЧИТЬ ИДЕАЛ!</span>
+              </button>
+            </div>
           </div>
-        </div>
-
-        <div class="action-stack">
-          <button class="btn-gold btn-gold--wide" id="btnStartTraits" type="button">
-            <span class="btn-gold__shine" aria-hidden="true"></span>
-            <span class="btn-gold__text">Нафиячить идеал!</span>
-          </button>
         </div>
       </div>
     </section>

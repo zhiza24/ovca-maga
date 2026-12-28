@@ -421,12 +421,12 @@
   function showBadResult() {
     var pair = state.pair;
     $("badCharName").textContent = pair.badName;
-    var saveBadBtn = $("btnSaveBad");
-    if (saveBadBtn) {
-      saveBadBtn.textContent = state.branchId === "sheep" ? "СОХРАНИ ЛЮБИМУЮ ДО МАГИИ 💍" : "СОХРАНИ ЛЮБИМОГО ДО МАГИИ 💍";
+    var saveBadText = $("btnSaveBadText");
+    if (saveBadText) {
+      saveBadText.textContent = state.branchId === "sheep" ? "СОХРАНИ ЛЮБИМУЮ ДО МАГИИ 💍" : "СОХРАНИ ЛЮБИМОГО ДО МАГИИ 💍";
     }
     fillPortrait($("badPortraitWrap"), pair, "bad");
-    preloadPhotoBlob(pair.badImg);
+    preloadPosterBlob(pair.badImg, pair.badName);
     preloadPhotoBlob(pair.goodImg);
     showScreen("screenBadResult");
   }
@@ -787,6 +787,102 @@
       .catch(function () {});
   }
 
+  function renderPosterCanvas(img, caption) {
+    var w = img.naturalWidth || 1080;
+    var h = img.naturalHeight || 1600;
+    var canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    var ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0, w, h);
+
+    /* Нижний плакатный градиент чуть выше (42% высоты кадра) от темного к полной прозрачности */
+    var gradTop = Math.round(h * 0.58);
+    var grad = ctx.createLinearGradient(0, gradTop, 0, h);
+    grad.addColorStop(0, "rgba(10, 5, 18, 0)");
+    grad.addColorStop(0.45, "rgba(10, 5, 18, 0.52)");
+    grad.addColorStop(1, "rgba(10, 5, 18, 0.92)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, gradTop, w, h - gradTop);
+
+    /* Крупная размашистая плакатная подпись внизу кадра */
+    if (caption) {
+      var fontSize = Math.round(w * 0.088);
+      ctx.save();
+      ctx.font = "italic 700 " + fontSize + "px Georgia, \"Times New Roman\", serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "bottom";
+
+      var maxW = w * 0.88;
+      var words = String(caption).split(" ");
+      var lines = [];
+      var cur = "";
+      for (var i = 0; i < words.length; i++) {
+        var test = cur ? (cur + " " + words[i]) : words[i];
+        if (ctx.measureText(test).width > maxW && cur) {
+          lines.push(cur);
+          cur = words[i];
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) lines.push(cur);
+
+      var lineH = Math.round(fontSize * 1.18);
+      var bottomY = Math.round(h * 0.925);
+      for (var li = lines.length - 1; li >= 0; li--) {
+        var y = bottomY - (lines.length - 1 - li) * lineH;
+        ctx.shadowColor = "rgba(0, 0, 0, 0.85)";
+        ctx.shadowBlur = Math.round(fontSize * 0.32);
+        ctx.shadowOffsetY = Math.round(fontSize * 0.06);
+        ctx.fillStyle = "#fff4d4";
+        ctx.fillText(lines[li], w / 2, y);
+      }
+      ctx.restore();
+    }
+    return canvas;
+  }
+
+  function preloadPosterBlob(imgPath, caption) {
+    var key = "poster:" + imgPath + "|" + (caption || "");
+    if (!imgPath || blobCache[key]) return;
+    loadImage(imgPath).then(function (img) {
+      if (!img) return;
+      var canvas = renderPosterCanvas(img, caption);
+      canvas.toBlob(function (blob) {
+        if (blob) blobCache[key] = blob;
+      }, "image/jpeg", 0.94);
+    });
+  }
+
+  async function savePosterPhoto(imgPath, caption, filename, title) {
+    var key = "poster:" + imgPath + "|" + (caption || "");
+    var blob = blobCache[key] || null;
+    if (!blob) {
+      var img = await loadImage(imgPath);
+      if (!img) return;
+      var canvas = renderPosterCanvas(img, caption);
+      blob = await new Promise(function (resolve) {
+        canvas.toBlob(resolve, "image/jpeg", 0.94);
+      });
+    }
+    if (!blob) return;
+    blobCache[key] = blob;
+
+    var file = null;
+    try { file = new File([blob], filename, { type: "image/jpeg" }); } catch (e) {}
+
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file] });
+        return;
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+    }
+    openSaveModal(blob, filename, title);
+  }
+
   function openSaveModal(blob, filename, title) {
     if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
     lastBlobUrl = URL.createObjectURL(blob);
@@ -924,7 +1020,9 @@
     $("btnStartTraits").addEventListener("click", startTraits);
     $("btnSaveBad").addEventListener("click", function () {
       sfxTap();
-      renderBadCard();
+      if (!state.pair) return;
+      var label = state.branchId === "sheep" ? "Сохранить любимую до магии" : "Сохранить любимого до магии";
+      savePosterPhoto(state.pair.badImg, state.pair.badName, "lyubimiy-do-magii-2027.jpg", label);
     });
 
     $("btnConfirmOrder").addEventListener("click", onConfirmSealClick);
