@@ -215,22 +215,15 @@
         <div class="hero-photo-card hero-photo-card--good">
           <div class="hero-photo-frame" id="finalPortraitWrap"></div>
         </div>
-        <div class="final-save-under">
-          <button class="btn-gold btn-gold--wide" id="btnSaveFinal" type="button">
+        <div class="final-btn-row">
+          <button class="btn-gold final-btn-save" id="btnSaveFinal" type="button">
             <span class="btn-gold__shine" aria-hidden="true"></span>
-            <span class="btn-gold__text">Сохранить фото</span>
+            <span class="btn-gold__text">Сохранить портрет любимого</span>
           </button>
+          <button class="btn-velvet final-btn-passport" id="btnGoPassport" type="button">Паспорт &#8250;</button>
         </div>
-
 
         <div class="final-motto-big" id="finalMottoBig"></div>
-
-        <div class="action-stack action-stack--final">
-          <button class="btn-gold btn-gold--wide" id="btnGoPassport" type="button">
-            <span class="btn-gold__shine" aria-hidden="true"></span>
-            <span class="btn-gold__text">Смотреть паспорт судьбы &#8250;</span>
-          </button>
-        </div>
       </div>
     </section>
 
@@ -271,15 +264,49 @@
         </div>
         <div class="witch-speech kz-speech" id="spreadWitch"></div>
         <div class="kz-deck" id="spreadDeckWrap">
-          <div class="kz-hint" id="spreadHint">Листай колоду и выбирай карты &#8250;</div>
+          <div class="kz-swipe" id="spreadHint">
+            <div class="kz-swipe__text">Листай колоду и выбирай 5 карт</div>
+            <div class="kz-swipe__track"><span class="kz-swipe__finger" aria-hidden="true">&#128070;</span></div>
+          </div>
           <div class="kz-strip" id="spreadStrip"></div>
         </div>
         <div class="kz-slots" id="spreadSlots"></div>
         <div class="kz-reading" id="spreadReading" hidden></div>
         <div class="action-stack action-stack--final" id="spreadActions" hidden>
-          <div class="witch-speech kz-final" id="spreadFinal"></div>
-          <div class="kz-the-end">СУДЬБА СКАЗАЛА СВОЕ СЛОВО</div>
+          <button class="btn-gold btn-gold--wide" id="btnSpreadNext" type="button">
+            <span class="btn-gold__shine" aria-hidden="true"></span>
+            <span class="btn-gold__text">Дальше &#8250;</span>
+          </button>
         </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 9: Итог расклада -->
+    <section class="screen" id="screenSpreadEnd" aria-label="Итог расклада">
+      <div class="hero-scroll">
+        <img class="end-sheep" src="img/witch_full.webp" alt="Овца-колдунья">
+        <div class="witch-speech kz-final" id="spreadFinal"></div>
+        <div class="kz-the-end">СУДЬБА СКАЗАЛА СВОЕ СЛОВО</div>
+        <div class="action-stack action-stack--final">
+          <button class="btn-gold btn-gold--wide" id="btnToThanks" type="button">
+            <span class="btn-gold__shine" aria-hidden="true"></span>
+            <span class="btn-gold__text">Дальше &#8250;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 10: Спасибо -->
+    <section class="screen" id="screenThanks" aria-label="Спасибо">
+      <div class="hero-scroll thanks-wrap">
+        <h2 class="screen-title">Спасибо и всего доброго!</h2>
+        <p class="thanks-text">Коллекция моих игр регулярно пополняется. Заглядывай за новыми!</p>
+        <a class="btn-gold btn-gold--wide" href="https://app.lava.top/mayayav?tabId=donate" target="_blank" rel="noopener">
+          <span class="btn-gold__shine" aria-hidden="true"></span>
+          <span class="btn-gold__text">Поддержать автора &#10024;</span>
+        </a>
+        <a class="thanks-insta" href="https://instagram.com/mayayav_avtor" target="_blank" rel="noopener">Instagram: mayayav_avtor</a>
+        <div class="thanks-sign">Майя Явь</div>
       </div>
     </section>
   </div>

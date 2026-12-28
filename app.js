@@ -123,6 +123,8 @@
     "screenOrb",
     "screenFinal",
     "screenPassport",
+    "screenSpreadEnd",
+    "screenThanks",
     "screenSpread"
   ];
 
@@ -717,7 +719,7 @@
     if ($("passportSign")) $("passportSign").textContent = DATA.meta.signature;
     if ($("finalPortraitWrap")) fillPortrait($("finalPortraitWrap"), pair, "good");
     var saveBtnText = $("btnSaveFinal") && $("btnSaveFinal").querySelector(".btn-gold__text");
-    if (saveBtnText) saveBtnText.textContent = state.branchId === "sheep" ? "Сохранить фото любимой" : "Сохранить фото любимого";
+    if (saveBtnText) saveBtnText.textContent = state.branchId === "sheep" ? "Сохранить портрет любимой" : "Сохранить портрет любимого";
     showScreen("screenFinal");
   }
 
@@ -734,7 +736,7 @@
     state.videoMode = "spread";
     var cap = $("videoCaption");
     cap.classList.add("kz-caption");
-    cap.innerHTML = kzParas([KZ.introShort || KZ.intro[0]]);
+    cap.innerHTML = kzParas([(state.branchId === "sheep" ? KZ.introShortSheep : KZ.introShortGoat) || KZ.introShort]);
     cap.scrollTop = 0;
     $("btnSkipVideo").querySelector(".btn-gold__text").textContent = "Разложить карты \u203a";
     showScreen("screenVideo");
@@ -770,7 +772,7 @@
     kzSay("<p>Колода перемешана. Выбери пять карт: каждая ляжет на свое место в раскладе.</p>");
     var slots = $("spreadSlots");
     slots.innerHTML = KZ.positions.map(function (p, i) {
-      return '<button type="button" class="kz-slot" data-i="' + i + '">' +
+      return '<button type="button" class="kz-slot kz-slot--p' + (i + 1) + '" data-i="' + i + '">' +
         '<span class="kz-slot__card"><span class="kz-slot__inner">' +
         '<span class="kz-face kz-face--back"></span><span class="kz-face kz-face--front"></span>' +
         '</span><span class="kz-slot__num">' + (i + 1) + '</span></span>' +
@@ -858,10 +860,9 @@
     r.hidden = false;
     r.innerHTML =
       '<button type="button" class="kz-reading__close" aria-label="Свернуть">&#10005;</button>' +
-      '<div class="kz-reading__pos">Карта № ' + (i + 1) + ' • ' + escapeHtml(p.name) + '</div>' +
+      '<div class="kz-reading__pos">' + escapeHtml(p.name) + '</div>' +
       '<div class="kz-reading__body"><img class="kz-reading__img" src="' + c.img + '" alt="' + escapeHtml(c.name) + '">' +
-      '<div><h3 class="kz-reading__name">' + escapeHtml(c.name) + '</h3>' +
-      '<div class="kz-reading__short">' + escapeHtml(p.short) + '</div></div></div>' +
+      '<div><h3 class="kz-reading__name">' + escapeHtml(c.name) + '</h3></div></div>' +
       '<p class="kz-reading__text">' + escapeHtml(c.t[i]) + '</p>';
     r.querySelector(".kz-reading__close").addEventListener("click", function () { r.hidden = true; });
     r.classList.remove("kz-pop"); void r.offsetWidth; r.classList.add("kz-pop");
@@ -894,6 +895,7 @@
         kzSay("<p>Все пять карт открыты. Нажми на любую, чтобы перечитать.</p>");
         $("spreadFinal").innerHTML = kzParas(KZ.final);
         $("spreadActions").hidden = false;
+        setTimeout(function () { $("spreadActions").scrollIntoView({ behavior: "smooth", block: "end" }); }, 900);
       }
     }, 650);
   }
@@ -1321,6 +1323,8 @@
       if (state.videoMode === "spread") startSpread(); else goToTarot();
     });
     $("btnGoPassport").addEventListener("click", function () { sfxTap(); openPassport(); });
+    $("btnSpreadNext").addEventListener("click", function () { sfxTap(); showScreen("screenSpreadEnd"); });
+    $("btnToThanks").addEventListener("click", function () { sfxTap(); showScreen("screenThanks"); });
     $("btnPassportNext").addEventListener("click", function () { passportNext(); });
     $("introVideo").addEventListener("playing", function () {
       $("introVideo").classList.add("is-visible");

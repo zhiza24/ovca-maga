@@ -1932,3 +1932,35 @@ body, body * { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "S
 .final-motto-big { font-size: 24px !important; font-weight: 500 !important; }
 .fp-sheep__say { font-size: 22px !important; }
 .fp-sheep.is-small .fp-sheep__say { font-size: 18px !important; }
+
+/* 29.12 вечер: фото крупнее, кнопки в ряд, крест расклада, подсказка листай, финал */
+#screenFinal .hero-photo-card--good { max-height: 70vh !important; }
+#screenFinal .hero-photo-card--good .hero-photo-frame, #screenFinal .hero-photo-card--good .hero-photo-frame img { height: 70vh !important; object-position: center 15% !important; }
+.final-btn-row { display: flex; gap: 10px; align-items: stretch; margin: 12px 0 6px; }
+.final-btn-save { flex: 1.7; min-height: 58px; padding: 8px 12px !important; }
+.final-btn-save .btn-gold__text { font-size: 16px !important; line-height: 1.15; }
+.final-btn-passport { flex: 1; min-height: 58px; font-size: 17px !important; font-weight: 700 !important; color: #fff !important; background: linear-gradient(135deg, #8a3ab9, #5b2a86) !important; border: 1.5px solid rgba(246,207,106,.7) !important; border-radius: 999px; }
+.kz-slots { display: grid !important; grid-template-columns: repeat(3, minmax(0, 96px)) !important; grid-template-areas: ". c4 ." "c1 c2 c3" ". c5 ."; justify-content: center; gap: 8px 14px !important; margin: 10px 0 6px !important; }
+.kz-slot--p1 { grid-area: c1; } .kz-slot--p2 { grid-area: c2; } .kz-slot--p3 { grid-area: c3; } .kz-slot--p4 { grid-area: c4; } .kz-slot--p5 { grid-area: c5; }
+.kz-slot__label { font-size: 15px !important; font-weight: 700 !important; color: #fff4dc !important; line-height: 1.15 !important; min-height: 0 !important; }
+.kz-slot__num { font-size: 26px !important; }
+.kz-reading__pos { font-size: 22px !important; font-weight: 800 !important; color: var(--gold-light) !important; text-transform: uppercase; letter-spacing: .03em; }
+.kz-swipe { text-align: center; margin: 4px 0 8px; }
+.kz-swipe__text { font-size: 20px; font-weight: 600; color: #fff4dc; margin-bottom: 6px; }
+.kz-swipe__track { position: relative; height: 34px; margin: 0 18%; }
+.kz-swipe__track::before { content: ""; position: absolute; left: 6px; right: 6px; top: 8px; height: 3px; background: var(--gold-light); border-radius: 2px; }
+.kz-swipe__track::after { content: ""; position: absolute; left: 0; right: 0; top: 2px; height: 15px; background:
+  linear-gradient(to bottom right, transparent 49%, var(--gold-light) 50%) left top / 10px 8px no-repeat,
+  linear-gradient(to top right, transparent 49%, var(--gold-light) 50%) left bottom / 10px 8px no-repeat,
+  linear-gradient(to bottom left, transparent 49%, var(--gold-light) 50%) right top / 10px 8px no-repeat,
+  linear-gradient(to top left, transparent 49%, var(--gold-light) 50%) right bottom / 10px 8px no-repeat; }
+.kz-swipe__finger { position: absolute; top: 10px; left: 0; font-size: 26px; animation: kzFinger 2.2s ease-in-out infinite; }
+@keyframes kzFinger { 0%,100% { left: 0; } 50% { left: calc(100% - 26px); } }
+.end-sheep { display: block; width: min(56vw, 260px); margin: 6px auto 12px; filter: drop-shadow(0 10px 30px rgba(0,0,0,.5)); }
+.thanks-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; min-height: 80vh; padding: 0 8px; }
+.thanks-text { font-size: 21px; line-height: 1.4; color: #fff4dc; margin: 0; }
+.thanks-insta { font-size: 19px; color: var(--gold-light); text-decoration: underline; }
+.thanks-sign { font-size: 18px; color: #ffe6a8; letter-spacing: .06em; }
+.icon-btn[hidden] { visibility: hidden !important; pointer-events: none !important; }
+.kz-slots { grid-template-columns: repeat(3, minmax(0, 80px)) !important; gap: 6px 18px !important; }
+.end-sheep { width: min(44vw, 200px) !important; }
