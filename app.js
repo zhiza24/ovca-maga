@@ -132,7 +132,7 @@
       if (!el) return;
       el.classList.toggle("screen--active", sid === id);
     });
-    $("btnHome").hidden = id === "screenIntro";
+    $("btnHome").hidden = id === "screenIntro" || !!state.fateLocked;
     if (id !== "screenVideo") {
       var video = $("introVideo");
       if (video && !video.paused) video.pause();
@@ -1359,6 +1359,7 @@
     });
 
     $("btnExit").addEventListener("click", function () {
+      $("btnExitToStart").hidden = !!state.fateLocked;
       $("exitModal").hidden = false;
     });
     $("btnExitToStart").addEventListener("click", function () {
