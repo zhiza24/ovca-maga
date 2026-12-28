@@ -250,11 +250,13 @@
     $("btnChooseSheep").querySelector(".btn-gold__text").textContent = DATA.branches.sheep.buttonLabel;
     $("introWitchImg").src = assetUrl(DATA.assets.witchFull);
     $("confirmWitchEyes").src = assetUrl(DATA.assets.witchEyes);
-    /* Подгружаем видео и постер заранее, чтобы не было черной вспышки на 2-м экране */
+    /* Подгружаем видео и постер заранее, чтобы на телефоне стартовало сразу */
     var video = $("introVideo");
-    video.poster = assetUrl(DATA.assets.introPoster);
-    video.src = assetUrl(DATA.assets.introVideo);
-    video.setAttribute("data-src", DATA.assets.introVideo);
+    video.poster = DATA.assets.introPoster;
+    if (!video.getAttribute("src")) {
+      video.src = DATA.assets.introVideo + "?v=2";
+    }
+    try { video.load(); } catch (e) {}
   }
 
   function startBranch(id) {
@@ -264,8 +266,8 @@
     state.traitStep = 0;
     sfxTap();
     ensureAudio();
-    playIntroVideo();
     showScreen("screenVideo");
+    playIntroVideo();
   }
 
   /* ---------- Экран 2: видео ---------- */
@@ -277,7 +279,7 @@
     video.setAttribute("playsinline", "");
     video.setAttribute("webkit-playsinline", "");
     video.muted = !state.soundOn;
-    video.classList.remove("is-visible");
+    video.volume = 1;
     try { video.currentTime = 0; } catch (e) {}
     var p = video.play();
     if (p && p.catch) {
