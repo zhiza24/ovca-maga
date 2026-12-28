@@ -781,7 +781,7 @@
     $("introVideo").loop = false;
     kz = { picked: [], opened: 0, busy: false, order: kzShuffle() };
     $("spreadTagline").textContent = KZ.tagline;
-    kzSay("<p>Колода перемешана. Выбери пять карт: каждая ляжет на свое место в раскладе.</p>");
+    kzSay("<p>Выбери пять карт: каждая ляжет на свое место в раскладе.</p>");
     var slots = $("spreadSlots");
     slots.innerHTML = KZ.positions.map(function (p, i) {
       return '<button type="button" class="kz-slot kz-slot--p' + (i + 1) + '" data-i="' + i + '">' +
@@ -877,12 +877,9 @@
       '<div><h3 class="kz-reading__name">' + escapeHtml(c.name) + '</h3></div></div>' +
       '<p class="kz-reading__text">' + escapeHtml(c.t[i]) + '</p>';
     r.querySelector(".kz-reading__close").addEventListener("click", function () { r.hidden = true; });
+    if (r.parentNode !== document.body) document.body.appendChild(r);
+    r.scrollTop = 0;
     r.classList.remove("kz-pop"); void r.offsetWidth; r.classList.add("kz-pop");
-    setTimeout(function () {
-      var sc = $("spreadScroll");
-      var top = r.offsetTop - 10;
-      try { sc.scrollTo({ top: top, behavior: "smooth" }); } catch (e) { sc.scrollTop = top; }
-    }, 80);
   }
 
   function onSlotClick(i) {
@@ -907,7 +904,6 @@
         kzSay("<p>Все пять карт открыты. Нажми на любую, чтобы перечитать.</p>");
         $("spreadFinal").innerHTML = kzParas(KZ.final);
         $("spreadActions").hidden = false;
-        setTimeout(function () { $("spreadActions").scrollIntoView({ behavior: "smooth", block: "end" }); }, 900);
       }
     }, 650);
   }
@@ -1339,7 +1335,7 @@
       if (state.videoMode === "spread") startSpread(); else goToTarot();
     });
     $("btnGoPassport").addEventListener("click", function () { sfxTap(); openPassport(); });
-    $("btnSpreadNext").addEventListener("click", function () { sfxTap(); showScreen("screenSpreadEnd"); });
+    $("btnSpreadNext").addEventListener("click", function () { sfxTap(); $("spreadReading").hidden = true; showScreen("screenSpreadEnd"); });
     $("btnToThanks").addEventListener("click", function () { sfxTap(); showScreen("screenThanks"); });
     $("btnPassportNext").addEventListener("click", function () { passportNext(); });
     $("introVideo").addEventListener("playing", function () {
