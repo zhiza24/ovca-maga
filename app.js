@@ -113,7 +113,8 @@
     "screenTraits",
     "screenConfirm",
     "screenOrb",
-    "screenFinal"
+    "screenFinal",
+    "screenSpread"
   ];
 
   function showScreen(id) {
@@ -279,12 +280,15 @@
   /* ---------- Экран 2: видео ---------- */
   function playIntroVideo() {
     var video = $("introVideo");
+    state.videoMode = "intro";
+    $("videoCaption").classList.remove("kz-caption");
     $("videoCaption").textContent = state.branchId === "sheep" ? DATA.video.captionSheep : DATA.video.captionGoat;
     $("btnSkipVideo").querySelector(".btn-gold__text").textContent = DATA.video.skipButton;
     video.playsInline = true;
     video.setAttribute("playsinline", "");
     video.setAttribute("webkit-playsinline", "");
     video.muted = !state.soundOn;
+    video.loop = false;
     video.volume = 1;
     try { if (video.readyState >= 1) video.currentTime = 0; } catch (e) {}
     var tryPlay = function () {
@@ -689,6 +693,183 @@
     showScreen("screenFinal");
   }
 
+  /* ---------- Расклад «Козырь судьбы» ---------- */
+  var KZ = window.KOZYR;
+  var kz = { picked: [], opened: 0, busy: false };
+
+  function kzParas(arr) {
+    return arr.map(function (t) { return "<p>" + escapeHtml(t) + "</p>"; }).join("");
+  }
+
+  function openSpreadIntro() {
+    var video = $("introVideo");
+    state.videoMode = "spread";
+    var cap = $("videoCaption");
+    cap.classList.add("kz-caption");
+    cap.innerHTML = kzParas(KZ.intro);
+    cap.scrollTop = 0;
+    $("btnSkipVideo").querySelector(".btn-gold__text").textContent = "Разложить карты \u203a";
+    showScreen("screenVideo");
+    video.playsInline = true;
+    video.muted = true;
+    video.loop = true;
+    try { if (video.readyState >= 1) video.currentTime = 0; } catch (e) {}
+    var p = video.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+
+  function kzShuffle() {
+    var d = KZ.deck.map(function (c, i) { return i; });
+    for (var i = d.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = d[i]; d[i] = d[j]; d[j] = t;
+    }
+    return d;
+  }
+
+  function kzSay(html) {
+    var w = $("spreadWitch");
+    w.classList.remove("kz-pop");
+    void w.offsetWidth;
+    w.innerHTML = html;
+    w.classList.add("kz-pop");
+  }
+
+  function startSpread() {
+    $("introVideo").loop = false;
+    kz = { picked: [], opened: 0, busy: false, order: kzShuffle() };
+    $("spreadTagline").textContent = KZ.tagline;
+    kzSay("<p>Колода перемешана. Выбери пять карт: каждая ляжет на свое место в раскладе.</p>");
+    var slots = $("spreadSlots");
+    slots.innerHTML = KZ.positions.map(function (p, i) {
+      return '<button type="button" class="kz-slot" data-i="' + i + '">' +
+        '<span class="kz-slot__card"><span class="kz-slot__inner">' +
+        '<span class="kz-face kz-face--back"></span><span class="kz-face kz-face--front"></span>' +
+        '</span><span class="kz-slot__num">' + (i + 1) + '</span></span>' +
+        '<span class="kz-slot__label">' + escapeHtml(p.name) + '</span></button>';
+    }).join("");
+    Array.prototype.forEach.call(slots.querySelectorAll(".kz-slot"), function (b) {
+      b.addEventListener("click", function () { onSlotClick(+b.getAttribute("data-i")); });
+    });
+    var strip = $("spreadStrip");
+    strip.innerHTML = "";
+    kz.order.forEach(function (ci, ix) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "kz-card";
+      b.style.setProperty("--i", ix);
+      b.setAttribute("aria-label", "Карта");
+      b.addEventListener("click", function () { onDeckPick(b, ci); });
+      strip.appendChild(b);
+    });
+    $("spreadDeckWrap").hidden = false;
+    $("spreadReading").hidden = true;
+    $("spreadReading").innerHTML = "";
+    $("spreadActions").hidden = true;
+    strip.classList.add("kz-strip--pile");
+    strip.scrollLeft = 0;
+    showScreen("screenSpread");
+    KZ.deck.forEach(function (c) { var im = new Image(); im.src = c.img; });
+    setTimeout(function () {
+      strip.classList.add("kz-strip--shuffle");
+      sfxMagic();
+      setTimeout(function () {
+        strip.classList.remove("kz-strip--shuffle");
+        strip.classList.remove("kz-strip--pile");
+      }, 900);
+    }, 250);
+  }
+
+  function onDeckPick(btn, ci) {
+    if (kz.busy || kz.picked.length >= 5 || btn.classList.contains("is-taken")) return;
+    kz.busy = true;
+    var k = kz.picked.length;
+    kz.picked.push(ci);
+    var slot = $("spreadSlots").children[k];
+    var target = slot.querySelector(".kz-slot__card");
+    var a = btn.getBoundingClientRect(), b = target.getBoundingClientRect();
+    var fly = document.createElement("div");
+    fly.className = "kz-fly";
+    fly.style.left = a.left + "px";
+    fly.style.top = a.top + "px";
+    fly.style.width = a.width + "px";
+    fly.style.height = a.height + "px";
+    document.body.appendChild(fly);
+    btn.classList.add("is-taken");
+    sfxFlip();
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        fly.style.transform = "translate(" + (b.left - a.left) + "px," + (b.top - a.top) + "px) scale(" + (b.width / a.width) + "," + (b.height / a.height) + ")";
+      });
+    });
+    setTimeout(function () {
+      if (fly.parentNode) fly.parentNode.removeChild(fly);
+      slot.classList.add("is-filled");
+      kz.busy = false;
+      var left = 5 - kz.picked.length;
+      if (left > 0) {
+        kzSay("<p>" + (left === 4 ? "Есть первая! " : "") + "Осталось выбрать: " + left + ".</p>");
+      } else {
+        $("spreadDeckWrap").hidden = true;
+        kzReadyNext();
+      }
+    }, 620);
+  }
+
+  function kzReadyNext() {
+    var i = kz.opened;
+    var slots = $("spreadSlots").children;
+    Array.prototype.forEach.call(slots, function (s, j) { s.classList.toggle("is-next", j === i); });
+    kzSay("<p>«" + escapeHtml(KZ.positions[i].phrase) + "»</p><p class=\"kz-tap\">Нажми на карту № " + (i + 1) + ", чтобы открыть</p>");
+  }
+
+  function kzRenderReading(i) {
+    var c = KZ.deck[kz.picked[i]];
+    var p = KZ.positions[i];
+    var r = $("spreadReading");
+    r.hidden = false;
+    r.innerHTML =
+      '<button type="button" class="kz-reading__close" aria-label="Свернуть">&#10005;</button>' +
+      '<div class="kz-reading__pos">Карта № ' + (i + 1) + ' • ' + escapeHtml(p.name) + '</div>' +
+      '<div class="kz-reading__body"><img class="kz-reading__img" src="' + c.img + '" alt="' + escapeHtml(c.name) + '">' +
+      '<div><h3 class="kz-reading__name">' + escapeHtml(c.name) + '</h3>' +
+      '<div class="kz-reading__short">' + escapeHtml(p.short) + '</div></div></div>' +
+      '<p class="kz-reading__text">«' + escapeHtml(c.t[i]) + '»</p>';
+    r.querySelector(".kz-reading__close").addEventListener("click", function () { r.hidden = true; });
+    r.classList.remove("kz-pop"); void r.offsetWidth; r.classList.add("kz-pop");
+    setTimeout(function () {
+      var sc = $("spreadScroll");
+      var top = r.offsetTop - 10;
+      try { sc.scrollTo({ top: top, behavior: "smooth" }); } catch (e) { sc.scrollTop = top; }
+    }, 80);
+  }
+
+  function onSlotClick(i) {
+    if (kz.busy || kz.picked.length < 5) return;
+    var slot = $("spreadSlots").children[i];
+    if (slot.classList.contains("is-open")) { sfxTap(); kzRenderReading(i); return; }
+    if (i !== kz.opened) return;
+    kz.busy = true;
+    var c = KZ.deck[kz.picked[i]];
+    var front = slot.querySelector(".kz-face--front");
+    front.style.backgroundImage = "url('" + c.img + "')";
+    slot.classList.remove("is-next");
+    slot.classList.add("is-open");
+    sfxMagic();
+    setTimeout(function () {
+      kzRenderReading(i);
+      kz.opened++;
+      kz.busy = false;
+      if (kz.opened < 5) {
+        kzReadyNext();
+      } else {
+        kzSay("<p>Все пять карт открыты. Нажми на любую, чтобы перечитать.</p>");
+        $("spreadFinal").innerHTML = kzParas(KZ.final);
+        $("spreadActions").hidden = false;
+      }
+    }, 650);
+  }
+
   function passportItems() {
     var pair = state.pair;
     var steps = branch().traitsSteps;
@@ -1054,12 +1235,17 @@
   function bind() {
     $("btnChooseGoat").addEventListener("click", function () { startBranch("goat"); });
     $("btnChooseSheep").addEventListener("click", function () { startBranch("sheep"); });
-    $("btnSkipVideo").addEventListener("click", goToTarot);
+    $("btnSkipVideo").addEventListener("click", function () {
+      if (state.videoMode === "spread") startSpread(); else goToTarot();
+    });
+    $("btnGoSpread").addEventListener("click", function () { sfxTap(); openSpreadIntro(); });
+    $("btnSpreadAgain").addEventListener("click", function () { sfxTap(); startSpread(); });
+    $("btnSpreadHome").addEventListener("click", function () { sfxTap(); showScreen("screenIntro"); });
     $("introVideo").addEventListener("playing", function () {
       $("introVideo").classList.add("is-visible");
     });
     $("introVideo").addEventListener("ended", function () {
-      if ($("screenVideo").classList.contains("screen--active")) goToTarot();
+      if ($("screenVideo").classList.contains("screen--active") && state.videoMode !== "spread") goToTarot();
     });
 
     $("btnStartTraits").addEventListener("click", startTraits);

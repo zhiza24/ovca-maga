@@ -221,9 +221,39 @@
             <span class="btn-gold__shine" aria-hidden="true"></span>
             <span class="btn-gold__text">Сохранить фото</span>
           </button>
+          <button class="btn-gold btn-gold--wide" id="btnGoSpread" type="button">
+            <span class="btn-gold__shine" aria-hidden="true"></span>
+            <span class="btn-gold__text">Расклад «Козырь судьбы» &#10024;</span>
+          </button>
           <button class="btn-velvet btn-gold--wide" id="btnPlayAgain" type="button">
             Собрать еще раз
           </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 8: Расклад «Козырь судьбы» -->
+    <section class="screen" id="screenSpread" aria-label="Расклад Козырь судьбы">
+      <div class="hero-scroll" id="spreadScroll">
+        <div class="screen-head screen-head--compact">
+          <div class="eyebrow">РАСКЛАД • ПЯТЬ КАРТ</div>
+          <h2 class="screen-title">Козырь судьбы</h2>
+          <p class="screen-sub" id="spreadTagline"></p>
+        </div>
+        <div class="witch-speech kz-speech" id="spreadWitch"></div>
+        <div class="kz-deck" id="spreadDeckWrap">
+          <div class="kz-hint" id="spreadHint">Листай колоду и выбирай карты &#8250;</div>
+          <div class="kz-strip" id="spreadStrip"></div>
+        </div>
+        <div class="kz-slots" id="spreadSlots"></div>
+        <div class="kz-reading" id="spreadReading" hidden></div>
+        <div class="action-stack action-stack--final" id="spreadActions" hidden>
+          <div class="witch-speech kz-final" id="spreadFinal"></div>
+          <button class="btn-gold btn-gold--wide" id="btnSpreadAgain" type="button">
+            <span class="btn-gold__shine" aria-hidden="true"></span>
+            <span class="btn-gold__text">Разложить заново</span>
+          </button>
+          <button class="btn-velvet btn-gold--wide" id="btnSpreadHome" type="button">В начало</button>
         </div>
       </div>
     </section>
@@ -269,10 +299,12 @@
 
   <script>
     document.write('<script src="data.js?v=' + window.__CACHE_V + '"><\/script>');
+    document.write('<script src="kozyr.js?v=' + window.__CACHE_V + '"><\/script>');
     document.write('<script src="app.js?v=' + window.__CACHE_V + '"><\/script>');
   </script>
   <noscript>
     <script src="data.js?v=13"></script>
+    <script src="kozyr.js?v=13"></script>
     <script src="app.js?v=13"></script>
   </noscript>
 </body>
