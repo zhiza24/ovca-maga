@@ -741,11 +741,12 @@
     $("btnSkipVideo").querySelector(".btn-gold__text").textContent = "Разложить карты \u203a";
     showScreen("screenVideo");
     video.playsInline = true;
-    video.muted = true;
+    video.muted = !state.soundOn;
+    video.volume = 1;
     video.loop = true;
     try { if (video.readyState >= 1) video.currentTime = 0; } catch (e) {}
     var p = video.play();
-    if (p && p.catch) p.catch(function () {});
+    if (p && p.catch) p.catch(function () { video.muted = true; video.play().catch(function () {}); });
   }
 
   function kzShuffle() {
@@ -1319,6 +1320,10 @@
   function bind() {
     $("btnChooseGoat").addEventListener("click", function () { startBranch("goat"); });
     $("btnChooseSheep").addEventListener("click", function () { startBranch("sheep"); });
+    $("screenVideo").addEventListener("click", function () {
+      var v = $("introVideo");
+      if (state.soundOn && v.muted) { v.muted = false; v.volume = 1; }
+    });
     $("btnSkipVideo").addEventListener("click", function () {
       if (state.videoMode === "spread") startSpread(); else goToTarot();
     });
