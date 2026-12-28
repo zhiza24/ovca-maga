@@ -703,7 +703,6 @@
     if (!state.bonus) state.bonus = pickRandom(b.bonusQuirks);
     if ($("finalEyebrow")) $("finalEyebrow").textContent = b.finalEyebrow;
     if ($("finalCharName")) $("finalCharName").textContent = pair.goodName;
-    if ($("finalWitchComment")) $("finalWitchComment").textContent = shortLine(pair.goodComment || pickRandom(b.finalComments));
     if ($("finalMottoBig")) $("finalMottoBig").textContent = pair.goodMotto || "";
     state.fateLocked = true;
     saveFate();
@@ -931,14 +930,22 @@
     $("fpWitch").hidden = true;
     $("fpRows").innerHTML = "";
     fp.rows = (pair.passport || []).filter(function (r) { return FP_KEYS.indexOf(r[0]) >= 0; });
-    fp.i = 0; fp.done = false;
-    $("btnPassportNextText").textContent = "Открыть строку \u203a";
+    fp.i = 0; fp.done = false; fp.opened = false;
+    $("fpSheepSay").textContent = shortLine(pair.goodComment || pickRandom(branch().finalComments));
+    $("fpSheep").classList.remove("is-small");
+    $("fpBox").hidden = true;
+    $("btnPassportNextText").textContent = "Открыть паспорт судьбы \u203a";
     showScreen("screenPassport");
-    setTimeout(passportNext, 350);
   }
 
   function passportNext() {
     if (fp.done) { sfxTap(); openSpreadIntro(); return; }
+    if (!fp.opened) {
+      fp.opened = true;
+      $("fpSheep").classList.add("is-small");
+      $("fpBox").hidden = false;
+      $("btnPassportNextText").textContent = "Открыть строку \u203a";
+    }
     if (fp.i < fp.rows.length) {
       var r = fp.rows[fp.i++].slice();
       if (r[0] === "Чем взял") r[0] = state.branchId === "sheep" ? "Чем она тебя взяла" : "Чем он тебя взял";

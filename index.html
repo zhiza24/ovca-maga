@@ -222,7 +222,6 @@
           </button>
         </div>
 
-        <div class="witch-speech final-witch-short" id="finalWitchComment"></div>
 
         <div class="final-motto-big" id="finalMottoBig"></div>
 
@@ -238,7 +237,11 @@
     <!-- ЭКРАН 7.5: Паспорт судьбы, строки открываются по одной -->
     <section class="screen" id="screenPassport" aria-label="Паспорт судьбы">
       <div class="hero-scroll" id="passportScroll">
-        <div class="passport-box fate-passport">
+        <div class="fp-sheep" id="fpSheep">
+          <img class="fp-sheep__img" src="img/witch_full.webp" alt="Овца-колдунья">
+          <div class="witch-speech fp-sheep__say" id="fpSheepSay"></div>
+        </div>
+        <div class="passport-box fate-passport" id="fpBox" hidden>
           <div class="fp-title" id="fpTitle"></div>
           <div class="fp-sub" id="fpSub"></div>
           <div class="fp-name" id="fpName"></div>

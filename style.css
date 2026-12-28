@@ -1906,3 +1906,11 @@ html, body {
 #screenFinal .final-witch-short { margin: 10px 0 6px; }
 
 .final-save-under { margin: 10px 0 2px; }
+
+/* Овца на экране паспорта */
+.fp-sheep { display:flex; flex-direction:column; align-items:center; gap:12px; margin:4px 0 14px; transition:all .4s ease; }
+.fp-sheep__img { width:min(62vw,300px); height:auto; max-height:46vh; object-fit:contain; border-radius:20px; filter:drop-shadow(0 10px 30px rgba(0,0,0,.5)); transition:all .4s ease; }
+.fp-sheep__say { font-size:21px; font-weight:600; text-align:center; margin:0; }
+.fp-sheep.is-small { flex-direction:row; align-items:center; gap:10px; }
+.fp-sheep.is-small .fp-sheep__img { width:84px; max-height:none; border-radius:14px; }
+.fp-sheep.is-small .fp-sheep__say { font-size:16px; text-align:left; flex:1; min-width:0; white-space:normal; overflow-wrap:anywhere; width:auto; max-width:none; }
