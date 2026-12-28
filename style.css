@@ -1915,18 +1915,20 @@ html, body {
 .fp-sheep.is-small .fp-sheep__img { width:84px; max-height:none; border-radius:14px; }
 .fp-sheep.is-small .fp-sheep__say { font-size:16px; text-align:left; flex:1; min-width:0; white-space:normal; overflow-wrap:anywhere; width:auto; max-width:none; }
 
-/* 29.12: крупно и ровным шрифтом, без завитушек и курсива */
-body, body * { font-family: "Montserrat", system-ui, -apple-system, sans-serif !important; font-style: normal !important; }
-.eyebrow { font-size: 14px !important; letter-spacing: 0.06em !important; opacity: 1 !important; color: #ffe6a8 !important; }
-.screen-title { font-size: clamp(26px, 7.4vw, 34px) !important; font-weight: 800 !important; line-height: 1.15 !important; letter-spacing: 0 !important; }
-.screen-sub, .witch-mini-note, .modal-tip, .kz-hint, .request-label, .passport-note, .tarot-footer { font-size: 19px !important; font-weight: 600 !important; line-height: 1.4 !important; color: #fff4dc !important; opacity: 1 !important; }
-.witch-speech, .witch-bubble { font-size: 20px !important; font-weight: 600 !important; line-height: 1.4 !important; }
-.trait-btn { font-size: 18px !important; font-weight: 700 !important; }
-.fp-sub { font-size: 15px !important; }
-.fp-title { font-size: clamp(26px, 7.4vw, 32px) !important; font-weight: 900 !important; letter-spacing: 0.04em !important; }
-.fp-name { font-size: 24px !important; font-weight: 800 !important; }
-.fp-row dt, .kz-reading__pos { font-size: 16px !important; }
-.fp-row dd, .kz-reading__text { font-size: 20px !important; }
-.kz-reading__short { font-size: 17px !important; }
-.kz-reading__name { font-size: 26px !important; font-weight: 800 !important; }
-.final-motto-big { font-size: 24px !important; font-weight: 800 !important; }
+/* 29.12: обычный ровный шрифт как в переписке, крупно, без жирности */
+body, body * { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; font-style: normal !important; }
+.eyebrow { font-size: 14px !important; font-weight: 600 !important; letter-spacing: 0.06em !important; opacity: 1 !important; color: #ffe6a8 !important; }
+.screen-title { font-size: clamp(27px, 7.6vw, 34px) !important; font-weight: 700 !important; line-height: 1.15 !important; letter-spacing: 0 !important; }
+.screen-sub, .witch-mini-note, .modal-tip, .kz-hint, .request-label, .passport-note, .tarot-footer { font-size: 20px !important; font-weight: 400 !important; line-height: 1.4 !important; color: #fff4dc !important; opacity: 1 !important; }
+.witch-speech, .witch-bubble, .witch-speech p { font-size: 21px !important; font-weight: 400 !important; line-height: 1.4 !important; }
+.trait-btn { font-size: 18px !important; font-weight: 500 !important; }
+.fp-sub { font-size: 15px !important; font-weight: 600 !important; }
+.fp-title { font-size: clamp(26px, 7.4vw, 32px) !important; font-weight: 700 !important; letter-spacing: 0.04em !important; }
+.fp-name { font-size: 24px !important; font-weight: 600 !important; }
+.fp-row dt, .kz-reading__pos { font-size: 16px !important; font-weight: 700 !important; }
+.fp-row dd, .kz-reading__text { font-size: 21px !important; font-weight: 400 !important; line-height: 1.4 !important; }
+.kz-reading__short { font-size: 17px !important; font-weight: 400 !important; }
+.kz-reading__name { font-size: 26px !important; font-weight: 700 !important; }
+.final-motto-big { font-size: 24px !important; font-weight: 500 !important; }
+.fp-sheep__say { font-size: 22px !important; }
+.fp-sheep.is-small .fp-sheep__say { font-size: 18px !important; }

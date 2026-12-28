@@ -16,6 +16,14 @@
 (function () {
   "use strict";
 
+  (function stripQ(o) {
+    if (!o || typeof o !== "object") return;
+    Object.keys(o).forEach(function (k) {
+      var v = o[k];
+      if (typeof v === "string") { var t = v.trim(); if (t.charAt(0) === "«" && t.charAt(t.length - 1) === "»" && t.slice(1, -1).indexOf("«") < 0) o[k] = t.slice(1, -1); }
+      else stripQ(v);
+    });
+  })([window.GAME_DATA, window.KOZYR]);
   var DATA = window.GAME_DATA;
   var CACHE_V = window.__CACHE_V || Date.now();
 
@@ -694,7 +702,7 @@
   function shortLine(t) {
     var s = String(t || "").replace(/^«|»$/g, "");
     var m = s.match(/^[^.!?…]+[.!?…]+/);
-    return "«" + (m ? m[0].trim() : s) + "»";
+    return (m ? m[0].trim() : s);
   }
 
   function showFinal() {
@@ -840,7 +848,7 @@
     var i = kz.opened;
     var slots = $("spreadSlots").children;
     Array.prototype.forEach.call(slots, function (s, j) { s.classList.toggle("is-next", j === i); });
-    kzSay("<p>«" + escapeHtml(KZ.positions[i].phrase) + "»</p><p class=\"kz-tap\">Нажми на карту № " + (i + 1) + ", чтобы открыть</p>");
+    kzSay("<p>" + escapeHtml(KZ.positions[i].phrase) + "</p><p class=\"kz-tap\">Нажми на карту № " + (i + 1) + ", чтобы открыть</p>");
   }
 
   function kzRenderReading(i) {
@@ -854,7 +862,7 @@
       '<div class="kz-reading__body"><img class="kz-reading__img" src="' + c.img + '" alt="' + escapeHtml(c.name) + '">' +
       '<div><h3 class="kz-reading__name">' + escapeHtml(c.name) + '</h3>' +
       '<div class="kz-reading__short">' + escapeHtml(p.short) + '</div></div></div>' +
-      '<p class="kz-reading__text">«' + escapeHtml(c.t[i]) + '»</p>';
+      '<p class="kz-reading__text">' + escapeHtml(c.t[i]) + '</p>';
     r.querySelector(".kz-reading__close").addEventListener("click", function () { r.hidden = true; });
     r.classList.remove("kz-pop"); void r.offsetWidth; r.classList.add("kz-pop");
     setTimeout(function () {
