@@ -937,6 +937,7 @@
         kzSay("<p>Все пять карт открыты. Нажми на любую, чтобы перечитать.</p>");
         $("spreadFinal").innerHTML = kzParas(KZ.final);
         $("spreadActions").hidden = false;
+        state.spreadDone = true;
       }
     }, 650);
   }
@@ -1423,10 +1424,17 @@
     });
 
     $("btnExit").addEventListener("click", function () {
+      /* До выбора героя: на главный экран. После расклада: разложить карты еще раз */
+      var again = !!(state.fateLocked && state.spreadDone);
+      $("btnExitToStart").hidden = !!state.fateLocked && !again;
+      $("btnExitToStart").querySelector(".btn-gold__text").textContent = again ? "Разложить карты еще раз" : "На главный экран";
+      if (state.fateLocked) $("exitModal").querySelector(".modal-tip").textContent =
+        (state.branchId === "sheep" ? "Спутница выбрана" : "Спутник выбран") + ", их так часто не меняют." + (again ? " А вот расклад доступен." : "");
       $("exitModal").hidden = false;
     });
     $("btnExitToStart").addEventListener("click", function () {
       closeModal("exitModal");
+      if (state.fateLocked) { sfxTap(); startSpread(); return; }
       showScreen("screenIntro");
     });
     $("btnHome").addEventListener("click", function () {

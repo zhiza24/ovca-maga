@@ -1994,3 +1994,4 @@ body, body * { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "S
 /* Стрелки колоды: нажимаются, при удержании листают дальше */
 .kz-arrow { background: none; border: 0; margin: -6px 0; padding: 6px 22px; font: inherit; color: inherit; text-shadow: inherit; letter-spacing: inherit; line-height: inherit; cursor: pointer; pointer-events: auto; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 .kz-arrow:active { transform: scale(1.2); }
+#btnExitToStart[hidden] { display: none !important; }
