@@ -136,7 +136,7 @@
     try { localStorage.setItem(FATE_KEY, JSON.stringify({ b: state.branchId, p: state.pair.id })); } catch (e) {}
   }
   function showScreen(id) {
-    if (state.fateLocked && ["screenIntro", "screenTarot", "screenBadResult", "screenTraits", "screenConfirm", "screenOrb"].indexOf(id) >= 0) id = "screenFinal";
+    if (state.fateLocked && ["screenTarot", "screenBadResult", "screenTraits", "screenConfirm", "screenOrb"].indexOf(id) >= 0) id = "screenFinal";
     SCREENS.forEach(function (sid) {
       var el = $(sid);
       if (!el) return;
@@ -286,6 +286,8 @@
   }
 
   function startBranch(id) {
+    /* Судьба уже выбрана: второй раз выбирать нельзя, открываем того же героя */
+    if (state.fateLocked) { sfxTap(); showFinal(); return; }
     state.branchId = id;
     state.pair = null;
     state.traits = {};
@@ -1421,7 +1423,6 @@
     });
 
     $("btnExit").addEventListener("click", function () {
-      $("btnExitToStart").hidden = !!state.fateLocked;
       $("exitModal").hidden = false;
     });
     $("btnExitToStart").addEventListener("click", function () {
