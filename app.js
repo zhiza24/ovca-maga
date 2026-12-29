@@ -714,7 +714,7 @@
     if ($("finalEyebrow")) $("finalEyebrow").textContent = b.finalEyebrow;
     if ($("finalCharName")) {
       var nm = String(pair.goodName || "").split(/\s+/);
-      var sn = nm[0] === "Королева" && nm[1] === "Альп" ? "Королева Снежана" : nm.slice(0, 2).join(" ");
+      var sn = nm.slice(0, 2).join(" ");
       var el = $("finalCharName");
       el.textContent = sn;
       el.style.fontSize = "";
