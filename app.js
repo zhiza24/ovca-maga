@@ -340,6 +340,13 @@
   }
 
   /* ---------- Экран 3: карты ---------- */
+  /* Рубашка карт грузится заранее, при открытии игры */
+  var backImg = new Image();
+  var backReady = new Promise(function (resolve) {
+    backImg.onload = function () { if (backImg.decode) backImg.decode().then(resolve, resolve); else resolve(); };
+    backImg.onerror = resolve;
+    backImg.src = "img/tarot_back.webp";
+  });
   var tarotLocked = false;
 
   function renderTarot() {
@@ -389,6 +396,14 @@
       cards.push(btn);
     }
 
+    /* Тасуем, когда рубашки уже видны (ждем не дольше 6 секунд) */
+    var started = false;
+    function begin() { if (!started) { started = true; shuffleAndDeal(cards); } }
+    backReady.then(begin);
+    setTimeout(begin, 6000);
+  }
+
+  function shuffleAndDeal(cards) {
     /* Анимация двойной тасовки (два заметных сдвига колоды) и веерной раскладки */
     setTimeout(function () {
       sfxFlip();
