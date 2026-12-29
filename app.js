@@ -760,6 +760,37 @@
     if (p && p.catch) p.catch(function () { video.muted = true; video.play().catch(function () {}); });
   }
 
+  /* Нажатие листает на пол-экрана, удержание листает непрерывно */
+  function bindDeckArrow(id, dir) {
+    var btn = $(id), timer = null, raf = null, held = false;
+    function stop() {
+      clearTimeout(timer);
+      if (raf) cancelAnimationFrame(raf);
+      raf = null;
+    }
+    btn.addEventListener("pointerdown", function () {
+      stop();
+      held = false;
+      timer = setTimeout(function () {
+        held = true;
+        var last = performance.now();
+        (function step(now) {
+          var t = now || last;
+          $("spreadStrip").scrollLeft += dir * Math.max(1, (t - last) * 0.6);
+          last = t;
+          raf = requestAnimationFrame(step);
+        })();
+      }, 350);
+    });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(function (n) { btn.addEventListener(n, stop); });
+    btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    btn.addEventListener("click", function () {
+      if (held) { held = false; return; }
+      var s = $("spreadStrip");
+      s.scrollBy({ left: dir * s.clientWidth * 0.5, behavior: "smooth" });
+    });
+  }
+
   function kzShuffle() {
     var d = KZ.deck.map(function (c, i) { return i; });
     for (var i = d.length - 1; i > 0; i--) {
@@ -1335,6 +1366,13 @@
       if (state.videoMode === "spread") startSpread(); else goToTarot();
     });
     $("btnGoPassport").addEventListener("click", function () { sfxTap(); openPassport(); });
+    bindDeckArrow("kzLeft", -1);
+    bindDeckArrow("kzRight", 1);
+    $("spreadStrip").addEventListener("wheel", function (e) {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      e.preventDefault();
+      this.scrollLeft += e.deltaMode === 1 ? e.deltaY * 30 : e.deltaY;
+    }, { passive: false });
     $("btnSpreadNext").addEventListener("click", function () { sfxTap(); $("spreadReading").hidden = true; showScreen("screenSpreadEnd"); });
     $("btnToThanks").addEventListener("click", function () { sfxTap(); showScreen("screenThanks"); });
     $("btnPassportNext").addEventListener("click", function () { passportNext(); });
